@@ -175,7 +175,7 @@ $base_mop = 'https://cdn.iamcal.com/mapcraft/mopv1';
 	}
 
 
-	$map = $_GET['m'] ?? null;
+	$map = $_GET['m'] ?? '';
 
 	if (!isset($hash[$map])) $map = '_';
 	$data = $hash[$map];
