@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The site's root. Change this (and RewriteBase in .htaccess) to serve from a subfolder, e.g. /forever/ (the default here) -->
+<base href="/forever/">
+<title>World of MapCraft: Forever</title>
+<link rel="stylesheet" href="lib/leaflet/leaflet.css">
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+<header>
+	<button id="toggle" aria-label="Show map list" aria-expanded="false">&#9776;</button>
+	<h1><a href="./">World of MapCraft</a> <span class="edition">Forever</span></h1>
+	<div id="current"></div>
+</header>
+<nav id="sidebar">
+	<input id="filter" type="search" placeholder="Find a map&hellip;" autocomplete="off">
+	<div id="list"></div>
+	<p class="credit">Minimap textures from World of Warcraft Forever, &copy; Blizzard Entertainment.
+	Original <a href="https://www.iamcal.com/world-of-mapcraft/">World of MapCraft</a> by Cal Henderson.</p>
+</nav>
+<main id="map"></main>
+<script src="lib/leaflet/leaflet.js"></script>
+<script src="app.js?v=4"></script>
+</body>
+</html>

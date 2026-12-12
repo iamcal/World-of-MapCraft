@@ -1,0 +1,20 @@
+RewriteEngine on
+# The site's root; keep in step with <base href> in index.html
+RewriteBase /forever/
+
+# libvips doesn't write tiles that would be fully transparent; answer for them
+# with one shared empty tile instead of a 404.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^tiles/[^/]+/\d+/\d+/\d+\.webp$ empty.webp [L]
+
+# Map pages are paths (/the-hall-of-thanes); the viewer reads them from the URL.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^[a-z0-9-]+/?$ index.html [L]
+
+<IfModule mod_mime.c>
+	AddType image/webp .webp
+</IfModule>
+<IfModule mod_expires.c>
+	ExpiresActive on
+	ExpiresByType image/webp "access plus 7 days"
+</IfModule>
