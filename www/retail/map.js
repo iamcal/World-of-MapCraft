@@ -1,122 +1,111 @@
 var map_config = {
-	fileExt		: 'png',
 	tileSize	: 256,
 	defaultZoom	: 0,
-	cacheMinutes	: 0,
-	debug		: false
+	overZoom	: 1	// extra zoom levels past the most detailed layer (tiles get scaled up)
 };
+
+// a 1x1 transparent gif, used for tiles outside a layer's bounds (and for 403s)
+var EMPTY_TILE = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 
 
 //
-// a very simple projection
+// Coordinates: a LatLng here is (y, x) in units of tiles of the most zoomed-out
+// layer, exactly like the old Google Maps projection (lat = y, lng = x, y grows
+// downwards). L.CRS.Simple with the y axis flipped and scaled by the tile size
+// makes Leaflet's tile grid line up with the old Google tile grid one-to-one.
 //
 
-function WoWMapProjection(){}
-  
-WoWMapProjection.prototype.fromLatLngToPoint = function(latLng){
-	var x = latLng.lng() * map_config.tileSize;
-	var y = latLng.lat() * map_config.tileSize;
-	return new google.maps.Point(x, y);
-};
+var WoWCRS = L.extend({}, L.CRS.Simple, {
+	transformation: new L.Transformation(map_config.tileSize, 0, map_config.tileSize, 0)
+});
 
-WoWMapProjection.prototype.fromPointToLatLng = function(point){
-	var lng = point.x * (1.0 / map_config.tileSize);
-	var lat = point.y * (1.0 / map_config.tileSize);
-	return new google.maps.LatLng(lat, lng);
-};
-
-
+// the URL hash holds pixel coords at zoom level 3 (tile units * 256 * 8)
 function LatLngToPixels(latLng){
-
-	var pnt = WoWMapProjection.prototype.fromLatLngToPoint(latLng);
-	return [pnt.x * 8, pnt.y * 8];
+	return [latLng.lng * map_config.tileSize * 8, latLng.lat * map_config.tileSize * 8];
 }
 
 function PixelsToLatLng(pxs){
-
-	var pnt = {x: pxs[0] / 8, y: pxs[1] / 8};
-	return WoWMapProjection.prototype.fromPointToLatLng(pnt);
+	return L.latLng(pxs[1] / (map_config.tileSize * 8), pxs[0] / (map_config.tileSize * 8));
 }
 
 
+var WoWTileLayer = L.TileLayer.extend({
+
+	getTileUrl: function(coords){
+
+		var zoom = this._getZoomForUrl();
+		var z = 1 + ((this.options.numLayers - 2) - zoom);
+		var bounds = tiles_config.layers[z];
+
+		if (!bounds) return EMPTY_TILE;
+		if (coords.x < 0 || coords.y < 0) return EMPTY_TILE;
+		if (bounds[0] < coords.x) return EMPTY_TILE;
+		if (bounds[1] < coords.y) return EMPTY_TILE;
+
+		var tx = ""+coords.x;
+		var ty = ""+coords.y;
+		while (tx.length < 2) tx = "0"+tx;
+		while (ty.length < 2) ty = "0"+ty;
+
+		return tiles_config.stem+'tile_z'+z+'_'+tx+'_'+ty+'.png';
+	}
+});
+
 
 var map;
-var WoWMapOptions;
-    
-function initialize() {
+var maxZoom;
 
-	//
-	// the class for our map layer
-	//
+function initialize(){
 
 	var num_layers = 0;
 	for (var i in tiles_config.layers) num_layers++;
 
-	WoWMapOptions = {
+	maxZoom = num_layers - 1 + map_config.overZoom;
 
-		getTileUrl: function(tile, zoom) {
+	var el = document.getElementById('map');
+	el.style.backgroundColor = tiles_config.bgcolor;
 
-			//console.log(tile.x, tile.y);
+	// Draw each tile 1px larger so neighbours overlap. At fractional scales (half-step
+	// zooms, or display scaling such as 125%) the browser rounds every tile's position
+	// on its own, which otherwise leaves hairline seams along tile edges.
+	(function () {
+		if (L.GridLayer.prototype._seamFix) return;
+		L.GridLayer.prototype._seamFix = true;
+		var init = L.GridLayer.prototype._initTile;
+		L.GridLayer.include({
+			_initTile: function (tile) {
+				init.call(this, tile);
+				var size = this.getTileSize();
+				tile.style.width = size.x + 1 + 'px';
+				tile.style.height = size.y + 1 + 'px';
+			}
+		});
+	})();
 
-			if (tile.x < 0 || tile.y < 0) return null;
+	map = L.map(el, {
+		crs: WoWCRS,
+		minZoom: 0,
+		maxZoom: maxZoom,
+		zoomSnap: 1,
+		attributionControl: false
+	});
 
-			var z = 1 + ((num_layers-2) - zoom);
+	new WoWTileLayer('', {
+		numLayers: num_layers,
+		tileSize: map_config.tileSize,
+		minZoom: 0,
+		maxZoom: maxZoom,
+		maxNativeZoom: num_layers - 1,
+		errorTileUrl: EMPTY_TILE,
+		noWrap: true
+	}).addTo(map);
 
-			if (tiles_config.layers[z][0] < tile.x) return null;
-			if (tiles_config.layers[z][1] < tile.y) return null;
+	map.setView(L.latLng(tiles_config.center[0], tiles_config.center[1]), map_config.defaultZoom, { animate: false });
 
-			var tx = ""+tile.x;
-			var ty = ""+tile.y;
-			while (tx.length < 2) tx = "0"+tx;
-			while (ty.length < 2) ty = "0"+ty;
-
-			var url = tiles_config.stem+'tile_z'+z+'_'+tx+'_'+ty+'.png';
-			//console.log(tile, url);
-
-			return url;
-		},
-		tileSize: new google.maps.Size(map_config.tileSize, map_config.tileSize),
-		maxZoom:  num_layers-1,
-		minZoom:  0,
-		isPng:    false
-	};
-  
-	var WoWMapType = new google.maps.ImageMapType(WoWMapOptions);
-	WoWMapType.name = "WoW Map";
-	WoWMapType.alt = "World of Warcraft Map";
-	WoWMapType.projection = new WoWMapProjection();
-
-
-	var mapOptions = {
-		backgroundColor: tiles_config.bgcolor,
-		zoom: map_config.defaultZoom,
-		center: new google.maps.LatLng(tiles_config.center[0], tiles_config.center[1]),
-
-		zoomControl: true,
-		zoomControlOptions: { style: google.maps.ZoomControlStyle.LARGE },
-		panControl: false,
-		rotateControl: false,
-		overviewMapControl: false,
-		scaleControl: false,
-		mapTypeControl: false,
-		streetViewControl: false,
-
-		mapTypeId: 'WoWmap'
-	};
-	map = new google.maps.Map(document.getElementById("map"), mapOptions);
-
-	// Now attach the coordinate map type to the map's registry
-	map.mapTypes.set('WoWmap', WoWMapType);
-  
-	// We can now set the map to use the 'coordinate' map type
-	map.setMapTypeId('WoWmap');
-
-
-
-	// deal with hash stuff
+	// deal with hash stuff (listener added after the initial view, so a
+	// plain page load doesn't write a hash - same as the old version)
 	hash_init();
-	google.maps.event.addListener(map, 'dragend', hash_update);
-	google.maps.event.addListener(map, 'zoom_changed', hash_update);
+	map.on('moveend', hash_update);
 }
 
 function hash_init(){
@@ -139,23 +128,38 @@ function hash_set(x, y, zoom){
 function hash_goto(){
 
 	var coords = window.location.hash.split("/");
-	var latlng = PixelsToLatLng([parseInt(coords[1]), parseInt(coords[2])]);
+	var x = parseInt(coords[1], 10);
+	var y = parseInt(coords[2], 10);
+	if (isNaN(x) || isNaN(y)) return;
 
-	var zoom = parseInt(coords[3]);
-	if (zoom < 0 || zoom > WoWMapOptions.maxZoom){
+	var zoom = parseInt(coords[3], 10);
+	if (isNaN(zoom) || zoom < 0 || zoom > maxZoom){
 		zoom = map_config.defaultZoom;
 	}
-			
-	map.setCenter(latlng);
-	map.setZoom(zoom);
+
+	map.setView(PixelsToLatLng([x, y]), zoom, { reset: true });
 }
 
 
+function nav_init(){
+	var each = function(sel, fn){ Array.prototype.forEach.call(document.querySelectorAll(sel), fn); };
 
-$(document).ready(function(){
+	each("ul#nav > li > ul", function(ul){ ul.parentNode.classList.add("tophassub"); });
+	each("ul#nav ul ul", function(ul){ ul.parentNode.classList.add("subhassub"); });
 
-	$("ul#nav > li > ul").parent().addClass("tophassub");
-	$("ul#nav ul ul").parent().addClass("subhassub");
-	$("li a.current").parents("li").children('a').addClass("current");
+	// mark the links of every <li> above the current one as current
+	each("li a.current", function(a){
+		for (var n = a.parentNode; n; n = n.parentNode){
+			if (n.tagName != 'LI') continue;
+			for (var c = n.firstElementChild; c; c = c.nextElementSibling){
+				if (c.tagName == 'A') c.classList.add("current");
+			}
+		}
+	});
+}
+
+
+document.addEventListener('DOMContentLoaded', function(){
+	nav_init();
+	initialize();
 });
-

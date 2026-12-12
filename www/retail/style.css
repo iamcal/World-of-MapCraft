@@ -1,6 +1,6 @@
 div.topnav {
 	background-color: #222;
-	background-image: url(/img/topnav_bg.gif);
+	background-image: url(/retail/img/topnav_bg.gif);
 	background-repeat: repeat-x;
 	padding: 0 8px;
 	height: 35px;
@@ -41,14 +41,14 @@ div.source a {
 
 #nav li.tophassub {
 	padding-right: 14px;
-	background-image: url(/img/subnav_btn.gif);
+	background-image: url(/retail/img/subnav_btn.gif);
 	background-position: center right;
 	background-repeat: no-repeat;
 	height: 35px;
 }
 
 #nav li.subhassub {
-	background-image: url(/img/subnav_btn2.gif);
+	background-image: url(/retail/img/subnav_btn2.gif);
 	background-position: 170px center;
 	background-repeat: no-repeat;
 }
@@ -149,3 +149,8 @@ html[xmlns] #nav {
 	height: 1%;
 }
 
+
+/* Leaflet 1.9 blends tiles with plus-lighter, which adds the colours wherever tiles
+   overlap and draws bright lines along tile edges at fractional scales. Blend normally;
+   the viewer draws tiles 1px oversize instead, so neighbours overlap and no gap shows. */
+.leaflet-container .leaflet-tile-pane img.leaflet-tile { mix-blend-mode: normal; }

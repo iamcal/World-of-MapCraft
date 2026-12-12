@@ -4,10 +4,10 @@
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
 
 <title>World of MapCraft</title>
-<link rel="stylesheet" type="text/css" media="all" href="/style.css" />
-<script type="text/javascript" src="https://maps.google.com/maps/api/js?v=3&key=AIzaSyBAlZlTdi6viC3o3yH2JXTqMKRGAWCURxY"></script>
-<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js"></script>
-<script type="text/javascript" src="/map.js"></script>
+<link rel="stylesheet" type="text/css" media="all" href="/retail/style.css?v=3" />
+<link rel="stylesheet" type="text/css" href="/retail/lib/leaflet/leaflet.css" />
+<script type="text/javascript" src="/retail/lib/leaflet/leaflet.js"></script>
+<script type="text/javascript" src="/retail/map.js?v=3"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-25SXS0KSWM"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -188,16 +188,6 @@ var tiles_config = {
 	layers		: { <?=format_pairs($data[4])?> }
 };
 
-$(function(){
-	initialize();
-	$(window).resize(function(){
-		$('#map').css('width', $(window).width()+'px');
-		$('#map').css('height', ($(window).height()-35)+'px');
-		google.maps.event.trigger(map, 'resize');
-		hash_init(); // keeps the map centered correctly
-	}).resize();
-});
-
 </script>
 <style>
 body { padding: 0; margin: 0 }
@@ -205,18 +195,18 @@ body { padding: 0; margin: 0 }
 </head>
 <body>
 
-<div id="map" style="position: absolute; top: 35px; left: 0px; width: 400px; height: 400px"></div>
+<div id="map" style="position: absolute; top: 35px; left: 0px; right: 0px; bottom: 0px; z-index: 0"></div>
 
 <div class="topnav">
 <div class="source"><a href="https://github.com/iamcal/World-of-MapCraft">Source code</a></div>
 
-<a href="/"><img src="/img/mapcraft.gif" width="70" height="35" /></a>
+<a href="/retail/"><img src="/retail/img/mapcraft.gif" width="70" height="35" /></a>
 
 <?php
 	function nav_link($k, $v){
 		global $map;
 		$v = str_replace(array_keys($GLOBALS['logo_map']), $GLOBALS['logo_map'], $v);
-		$url = $k == '_' ? '/' : "/$k/";
+		$url = $k == '_' ? '/retail/' : "/retail/$k/";
 		if ($k == $map){
 			return "<a href=\"$url\" class=\"current\">$v</a>";
 		}else{
@@ -229,10 +219,10 @@ body { padding: 0; margin: 0 }
 	}
 
 	$logo_map = array(
-	#	'{BC}'		=> '<img src="/img/bc.gif" width="30" height="14" style="float: none" />',
-	#	'{Wrath}'	=> '<img src="/img/wrath.png" width="36" height="19" style="float: none" />',
-	#	'{Cata}'	=> '<img src="/img/cata.png" width="39" height="15" style="float: none" />',
-	#	'{MoP}'		=> '<img src="/img/mop.png" width="46" height="14" style="float: none" />',
+	#	'{BC}'		=> '<img src="/retail/img/bc.gif" width="30" height="14" style="float: none" />',
+	#	'{Wrath}'	=> '<img src="/retail/img/wrath.png" width="36" height="19" style="float: none" />',
+	#	'{Cata}'	=> '<img src="/retail/img/cata.png" width="39" height="15" style="float: none" />',
+	#	'{MoP}'		=> '<img src="/retail/img/mop.png" width="46" height="14" style="float: none" />',
 		'{BC}'		=> '',
 		'{Wrath}'	=> '',
 		'{Cata}'	=> '',

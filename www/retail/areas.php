@@ -4,11 +4,11 @@
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
 
 <title>World of MapCraft</title>
-<link rel="stylesheet" type="text/css" media="all" href="/style.css" />
+<link rel="stylesheet" type="text/css" media="all" href="/retail/style.css" />
 <script type="text/javascript" src="http://maps.google.com/maps/api/js?v=3&sensor=false"></script>
 <script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js"></script>
-<script type="text/javascript" src="/areadata.js"></script>
-<script type="text/javascript" src="/areas.js"></script>
+<script type="text/javascript" src="/retail/areadata.js"></script>
+<script type="text/javascript" src="/retail/areas.js"></script>
 <script type="text/javascript">
 <?php
 $base = 'http://doats.net/tiles/built';
@@ -210,13 +210,13 @@ body { padding: 0; margin: 0 }
 <div class="topnav">
 <div class="source"><a href="https://github.com/iamcal/World-of-MapCraft">Source code</a></div>
 
-<a href="/"><img src="/img/mapcraft.gif" width="70" height="35" /></a>
+<a href="/retail/"><img src="/retail/img/mapcraft.gif" width="70" height="35" /></a>
 
 <?php
 	function nav_link($k, $v){
 		global $map;
 		$v = str_replace(array_keys($GLOBALS['logo_map']), $GLOBALS['logo_map'], $v);
-		$url = $k == '_' ? '/' : "/$k/";
+		$url = $k == '_' ? '/retail/' : "/retail/$k/";
 		if ($k == $map){
 			return "<a href=\"$url\" class=\"current\">$v</a>";
 		}else{
@@ -229,10 +229,10 @@ body { padding: 0; margin: 0 }
 	}
 
 	$logo_map = array(
-	#	'{BC}'		=> '<img src="/img/bc.gif" width="30" height="14" style="float: none" />',
-	#	'{Wrath}'	=> '<img src="/img/wrath.png" width="36" height="19" style="float: none" />',
-	#	'{Cata}'	=> '<img src="/img/cata.png" width="39" height="15" style="float: none" />',
-	#	'{MoP}'		=> '<img src="/img/mop.png" width="46" height="14" style="float: none" />',
+	#	'{BC}'		=> '<img src="/retail/img/bc.gif" width="30" height="14" style="float: none" />',
+	#	'{Wrath}'	=> '<img src="/retail/img/wrath.png" width="36" height="19" style="float: none" />',
+	#	'{Cata}'	=> '<img src="/retail/img/cata.png" width="39" height="15" style="float: none" />',
+	#	'{MoP}'		=> '<img src="/retail/img/mop.png" width="46" height="14" style="float: none" />',
 		'{BC}'		=> '',
 		'{Wrath}'	=> '',
 		'{Cata}'	=> '',
