@@ -14,7 +14,7 @@ There are two steps to this process:
 
     cd build/
     php areas1.php > zones.txt
-    php areas2.php > ../www/areadata.js
+    php areas2.php > ../../www/areadata.js
 
 The first script partses the `.adt` files and outputs a map of each numbered zone and its bounds.
 
