@@ -1,0 +1,125 @@
+{
+	"_about": "Per-map settings for tile.py. 'maps' is keyed by Map.db2 ID. hide: built but left out of the viewer's list (still reachable by URL). name/type: override Map.db2. cull: terrain tiles to drop, as 'XX_YY'. source: 'terrain' or 'flat' (a composed WMO image from compose.py); default is flat when one exists. compose: options for compose.py --auto (terrain: false to leave terrain out, margin in yards, only_wmo: path substrings). 'composites' join several maps' terrain grids into one map: offset is in terrain tiles, added to each part's own grid position.",
+
+	"default": "azeroth",
+
+	"hide_other": true,
+
+	"defaults": {
+		"key": [{"color": [109, 112, 109], "note": "the greys the game fills unfinished terrain with"},
+		        {"color": [104, 106, 104]}, {"color": [117, 120, 117]}],
+		"trim": 64,
+		"background": [0, 0, 0]
+	},
+
+	"maps": {
+		"0": {"hide": true, "note": "Eastern Kingdoms: shown as part of the 'azeroth' composite"},
+		"1": {"hide": true, "note": "Kalimdor: shown as part of the 'azeroth' composite"},
+		"37": {"hide": true, "note": "Azshara Crater: unused battleground"},
+		"2868": {"hide": true, "note": "Eastern Plaguelands (Scarlet Raid Phase): raid from Season of Discovery (Scarlet Enclave)"},
+		"2980": {"hide": true, "note": "Dalaran City: part of Eastern Kingdoms"},
+		"2995": {"hide": true, "note": "Hyjal Crater: part of Kalimdor"},
+		"2996": {"hide": true, "note": "Warsong Gulch (Winter): unused variant for now"},
+		"3021": {"hide": true, "note": "Eastern Kingdoms Preserved: unclear what it's from"},
+		"3104": {"hide": true, "note": "'nothing to see here': unknown"},
+		"35": {"hide": true, "note": "<unused>StormwindPrison"},
+		"42": {"hide": true, "note": "Collin's Test: developer test map"},
+		"449": {"hide": true, "note": "Alliance PVP Barracks: unused"},
+		"450": {"hide": true, "note": "Horde PVP Barracks: unused"},
+		"369": {"type": "world", "name": "Deeprun Tram", "note": "Deeprun Tram: the Ironforge-Stormwind tram"},
+		"36":   {"crop": [200, 760, 2000, 2000], "note": "The Deadmines: the cove and the mine, not the surrounding Westfall hills"},
+		"33": {"compose": {"parts": [{"only_wmo": ["ld_shadowfanginterior"], "margin": 12, "crop": [20, 100, 700, 600], "groups": {"ld_shadowfanginterior": {"base": [null, 32]}}}, {"terrain": false, "only_wmo": ["ld_shadowfanginterior"], "groups": {"ld_shadowfanginterior": {"base": [32, 51]}}}, {"terrain": false, "only_wmo": ["ld_shadowfanginterior"], "groups": {"ld_shadowfanginterior": {"base": [51, 68]}}}, {"terrain": false, "only_wmo": ["ld_shadowfanginterior"], "groups": {"ld_shadowfanginterior": {"base": [68, null]}}}], "gap": 80}, "note": "Shadowfang Keep: the main level over the terrain it stands on (the courtyard is baked into the ground), then the tower's three upper floors side by side"},
+		"2998": {"terrain_from": {"map": 2998, "x": [34, 37], "y": [38, 39]}, "crop": [340, 360, 1420, 820], "note": "Excavation Site: outdoor terrain only, tight on the green hills, the lakes and the rocky ground east of them"},
+		"2959": {"compose": {"parts": [{"only_wmo": ["dalaran/18950"], "margin": 25, "wmo_alpha": 0}, {"terrain": false, "only_wmo": ["dalaran/18950"], "groups": {"dalaran/18950": {"top": 4}}}]}, "key": [{"color": [250, 253, 250], "tolerance": 16, "radius": 0}], "note": "City of Dalaran: the city as seen from above, then the sewers beneath it; pure white patches are unbaked spots in the minimap"},
+		"209": {"crop": [144, 1060, 1940, 2800], "note": "Zul'Farrak: the walled troll city", "erase": [[1520, 0, 1796, 320], [1712, 0, 1796, 448]]},
+		"289": {"compose": {"terrain": false, "only_wmo": ["ruinedkeep_crypt_instance"], "groups": {"": {"indoor": true}}}, "note": "Scholomance: just the indoor crypt"},
+		"2999": {"compose": {"wmo_alpha": 0}, "crop": [400, 700, 2000, 2400], "note": "Ruins of Lordaeron: the ruined city on the surface, without Undercity drawn over it"},
+		"47":   {"compose": {"terrain": false, "only_wmo": ["razorfenkraul_instance"], "groups": {"razorfenkraul_instance": {"indoor": true}}}, "note": "Razorfen Kraul: just the tunnels, without the bramble canopy over them or the Barrens around"},
+		"3039": {"crop": [700, 200, 4391, 3000], "note": "Krol'dok Stronghold: the outdoor map only; drops the empty desert to the west and the cave below"},
+		"2974": {"compose": {"parts": [{"wmo_alpha": 0, "crop": [305, 230, 1600, 1326]}, {"terrain": false, "pack": true}]}, "note": "Blackmaw Hold: the outdoor map (minus its unfinished snowy rim), then the indoor levels beside it"},
+		"529": {"crop": [684, 685, 1475, 1467], "note": "Arathi Basin: the basin, without the square border around it (no colour keying: the olive is also real ground)"},
+		"30": {"crop": [904, 676, 1688, 3039], "erase": [[0, 1633, 166, 2400]], "note": "Alterac Valley: the valley itself, from the Dun Baldar end to the Frostwolf end"},
+		"489": {"crop": [290, 431, 1114, 1210], "erase": [[[0, 0], [193, 0], [0, 248]], [[310, 0], [824, 0], [824, 167]]], "background": [24, 22, 24], "note": "Warsong Gulch: just the gulch, without the stray squares and the extra chunk of desert at the bottom left"},
+		"2997": {"crop": [640, 620, 1620, 1820], "erase": [[0, 0, 82, 262]], "background": [5, 8, 8], "note": "Darkspear Islands: the central island and the islets just west of it"},
+		"2981": {"compose": {"parts": [{"region": [11062, 21241, 13450, 23699], "wmo_alpha": 0, "crop": [214, 189, 4760, 3024], "mask": [[0, 1013], [1540, 1013], [1540, 550], [2118, 550], [2118, 194], [2704, 194], [2704, 440], [2896, 440], [2896, 796], [3995, 796], [3995, 1386], [4235, 1386], [4235, 1747], [3577, 1747], [3577, 2867], [223, 2867], [223, 2108], [0, 2108]]}, {"bounds": [11062, 21241, 13450, 23699], "terrain": false, "groups": {"": {"indoor": true}}, "crop": [0, 0, 4000, 2700]}]}, "key": [{"color": [44, 42, 16], "tolerance": 6}], "despeckle": 40000, "note": "Hyjal Summit: the battle area outdoors, then its indoor parts beside it; olive filler keyed out"},
+		"109":  {"compose": {"terrain": false, "parts": [{"terrain": false, "groups": {"sunkentemple": {"base": [null, -140]}}}, {"terrain": false, "groups": {"sunkentemple": {"base": [-140, -60]}}}, {"terrain": false, "groups": {"sunkentemple": {"base": [-60, null]}}}]}, "note": "Temple of Atal'Hakkar: three layers side by side: the altar pit, the main temple, the upper ring"},
+		"129":  {"compose": {"terrain": false, "groups": {"razorfendowns_instance": {"indoor": true}}}, "note": "Razorfen Downs: just the tunnels, without the bramble canopy"},
+		"2994": {"key": [{"color": [109, 112, 109], "tolerance": 14, "radius": 0}], "note": "Alcaz Prison: also key out the narrow strips of grey between rooms"},
+		"2970": {"terrain_from": {"map": 0, "x": [25, 28], "y": [55, 58]}, "background": [5, 8, 8], "note": "The Drowned City: the whole island, taken from the Eastern Kingdoms minimap (the dungeon map's own terrain stops short of its west end)"},
+		"3001": {"crop": [150, 260, 2973, 1807], "note": "Shaper's Terrace: drop the empty strips along the top and left"},
+		"3065": {"compose": {"terrain": false, "layers": [{"groups": {"20708": {"only": [14]}}, "mask": [[36, 600], [140, 544], [200, 590], [300, 640], [400, 690], [520, 720], [640, 700], [690, 660], [744, 536], [956, 536], [930, 610], [880, 690], [820, 760], [720, 800], [600, 830], [500, 880], [390, 900], [360, 870], [260, 820], [190, 770], [110, 720], [60, 660]]}, {"groups": {"20708": {"exclude": [14]}}}]}, "note": "The Hall of Thanes: the green valley (group 14) cut to the band along the crystal path (traced by hand), beneath the halls"},
+		"329": {"compose": {"terrain": false, "only_wmo": ["21107"], "groups": {"21107": {"clip": false}}}, "note": "Stratholme: the city's own model and its buildings, without the landscape around it; its tile sets are not clipped to their group boxes (that cut off real parts of the city)"},
+		"3052": {"compose": {"terrain": false, "groups": {"20443": {"exclude": [9]}}}, "note": "The Barrow Deeps: without the big area to the east (group 9, which is also baked into the terrain, so no terrain)"},
+		"189": {"compose": {"pack": "corners", "spread": [240, 0]}, "note": "Scarlet Monastery: the four wings (~1300 yards apart in the world) moved together so their identical entrance lobbies form a rectangle"}
+	},
+
+	"variants": {
+		"0-undercity": {"map": 0, "name": "Undercity", "type": "world", "compose": {"terrain": false, "only_wmo": ["autogen-names/undercity/20736.wmo"]},
+		                "note": "Undercity: the city's own model, out of the Eastern Kingdoms"},
+		"0-ironforge": {"map": 0, "name": "Ironforge", "type": "world", "compose": {"terrain": false, "only_wmo": ["autogen-names/ironforge/20884.wmo"]},
+		                "note": "Ironforge: the city's own model, out of the Eastern Kingdoms"},
+		"229-lower": {"map": 229, "compose": {"parts": [{"terrain": false, "groups": {"21069": {"base": [null, 30], "exclude": [66, 68]}}}, {"terrain": false, "groups": {"21069": {"base": [30, 52], "exclude": [66, 68]}}}, {"terrain": false, "groups": {"21069": {"base": [52, 80], "exclude": [66, 68], "also": [69]}}}]},
+		              "note": "Lower Blackrock Spire: its three layers side by side (caves, upper caves, city halls), without the entrance lobby (groups 66, 68)"},
+		"229-upper": {"map": 229, "compose": {"parts": [{"terrain": false, "groups": {"21069": {"base": [80, 105], "exclude": [66, 68, 69]}}}, {"terrain": false, "groups": {"21069": {"base": [105, null], "exclude": [66, 68]}}}], "gap": 50},
+		              "note": "Upper Blackrock Spire: its two layers side by side, without the entrance lobby"}
+	},
+
+	"composites": {
+		"azeroth": {
+			"name": "Azeroth", "type": "world", "order": -1, "background": [5, 5, 6],
+			"parts": [
+				{"map": 1, "offset": [0, 0], "note": "cull: stray island + border top-left, islands off the south-east, border artifact north-east",
+				 "cull": ["00_00", "01_00", "02_00", "00_01", "01_01", "02_01", "00_02", "01_02", "02_02", "40_53", "41_53", "40_54", "41_54", "40_55", "41_55", "45_20", "46_20", "47_20"]},
+				{"map": 0, "offset": [32, -7], "note": "cull: island off the south-west",
+				 "cull": ["25_55", "26_55", "27_55", "25_56", "26_56", "27_56", "25_57", "26_57", "27_57"]}
+			]
+		}
+	},
+
+	"raids": [
+		{"name": "The Barrow Deeps", "size": 10, "map": 3052},
+		{"name": "Hyjal Summit", "size": 20, "map": 2981},
+		{"name": "Onyxia's Lair", "size": 40, "map": 249}
+	],
+
+	"battlegrounds": [
+		{"name": "Warsong Gulch", "levels": [10, 60], "map": 489},
+		{"name": "Arathi Basin", "levels": [20, 60], "map": 529},
+		{"name": "Darkspear Islands", "levels": [30, 60], "map": 2997},
+		{"name": "Alterac Valley", "levels": [51, 60], "map": 30}
+	],
+
+	"_about_dungeons": "'dungeons', 'raids' and 'battlegrounds' are the viewer's lists for those groups, in this order; entries have levels [lo, hi] or a raid size. Maps of those types not listed go under 'Other'. 'dungeons' is the viewer's dungeon list, in this order (from Wowhead's WoW Forever dungeon overview, 2026-12-12). Scarlet Monastery and Maraudon wings are merged into one entry each, with the widest level range. map: Map.db2 ID whose tiles to show. Dungeon maps not listed here go under 'Other'.",
+
+	"dungeons": [
+		{"name": "The Hall of Thanes", "levels": [13, 18], "kind": "new", "map": 3065},
+		{"name": "Ragefire Chasm", "levels": [13, 18], "kind": "classic", "map": 389},
+		{"name": "Ruins of Lordaeron", "levels": [15, 20], "kind": "new", "map": 2999},
+		{"name": "Wailing Caverns", "levels": [15, 25], "kind": "classic", "map": 43},
+		{"name": "The Deadmines", "levels": [18, 23], "kind": "classic", "map": 36},
+		{"name": "Shadowfang Keep", "levels": [22, 30], "kind": "classic", "map": 33},
+		{"name": "The Stockade", "levels": [22, 30], "kind": "classic", "map": 34},
+		{"name": "Excavation Site: Wetlands", "levels": [24, 29], "kind": "new", "map": 2998},
+		{"name": "Blackfathom Deeps", "levels": [24, 32], "kind": "classic", "map": 48},
+		{"name": "City of Dalaran", "levels": [28, 33], "kind": "new", "map": 2959},
+		{"name": "Scarlet Monastery", "levels": [28, 45], "kind": "classic", "map": 189},
+		{"name": "Gnomeregan", "levels": [29, 38], "kind": "classic", "map": 90},
+		{"name": "Razorfen Kraul", "levels": [30, 40], "kind": "classic", "map": 47},
+		{"name": "The Drowned City", "levels": [35, 40], "kind": "new", "map": 2970},
+		{"name": "Krol'dok Stronghold", "levels": [40, 45], "kind": "new", "map": 3039},
+		{"name": "Razorfen Downs", "levels": [40, 50], "kind": "classic", "map": 129},
+		{"name": "Uldaman", "levels": [42, 52], "kind": "classic", "map": 70},
+		{"name": "Zul'Farrak", "levels": [44, 54], "kind": "classic", "map": 209},
+		{"name": "Maraudon", "levels": [45, 57], "kind": "classic", "map": 349},
+		{"name": "Alcaz Prison", "levels": [48, 53], "kind": "new", "map": 2994},
+		{"name": "Temple of Atal'Hakkar (Sunken Temple)", "levels": [50, 60], "kind": "classic", "map": 109},
+		{"name": "Blackrock Depths", "levels": [52, 60], "kind": "classic", "map": 230},
+		{"name": "Blackmaw Hold", "levels": [55, 60], "kind": "new", "map": 2974},
+		{"name": "Lower Blackrock Spire", "levels": [55, 60], "kind": "classic", "map": 229, "variant": "229-lower"},
+		{"name": "Shaper's Terrace", "levels": [58, 60], "kind": "new", "map": 3001},
+		{"name": "Upper Blackrock Spire", "levels": [58, 60], "kind": "classic", "map": 229, "variant": "229-upper"},
+		{"name": "Dire Maul", "levels": [58, 60], "kind": "classic", "map": 429},
+		{"name": "Scholomance", "levels": [58, 60], "kind": "classic", "map": 289},
+		{"name": "Stratholme", "levels": [58, 60], "kind": "classic", "map": 329}
+	]
+}
