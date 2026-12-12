@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World of MapCraft</title>
+<link rel="icon" href="/favicon.ico">
+<script>
+	// Links to the old site's default map kept the view in the hash (/#/x/y/zoom/);
+	// that map now lives at /retail/.
+	if (/^#\/\d/.test(location.hash)) location.replace('/retail/' + location.hash);
+</script>
+<style>
+	:root {
+		--bg: #0d0f12;
+		--panel: #15181d;
+		--line: #262a31;
+		--text: #e6e1d6;
+		--muted: #8d8a83;
+		--gold: #d9b45a;
+	}
+	* { box-sizing: border-box; }
+	html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--text); }
+	body {
+		font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		padding: 48px 20px 32px;
+		min-height: 100vh;
+	}
+	h1 {
+		margin: 0 0 6px;
+		font: 600 clamp(28px, 5vw, 44px)/1.1 Georgia, "Times New Roman", serif;
+		letter-spacing: 0.02em;
+		text-align: center;
+	}
+	.lede { margin: 0 0 40px; color: var(--muted); text-align: center; }
+	.editions {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 420px));
+		gap: 32px;
+		width: 100%;
+		justify-content: center;
+	}
+	.edition { text-decoration: none; color: inherit; display: block; }
+	.edition .art {
+		aspect-ratio: 900 / 730;
+		border-radius: 14px;
+		border: 1px solid var(--line);
+		background: #050608 center / cover no-repeat;
+		box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+		transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+	}
+	.edition:hover .art, .edition:focus-visible .art {
+		transform: translateY(-3px);
+		border-color: var(--gold);
+		box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
+	}
+	.edition:focus-visible { outline: none; }
+	.edition h2 {
+		margin: 16px 0 2px;
+		font: 600 26px/1.2 Georgia, "Times New Roman", serif;
+		text-align: center;
+	}
+	.edition:hover h2 { color: var(--gold); }
+	.edition p { margin: 0; color: var(--muted); text-align: center; }
+	footer { margin-top: auto; padding-top: 48px; color: var(--muted); font-size: 13px; text-align: center; }
+	footer a { color: var(--gold); }
+	@media (max-width: 720px) {
+		.editions { grid-template-columns: minmax(0, 420px); }
+	}
+</style>
+</head>
+<body>
+	<h1>World of MapCraft</h1>
+	<p class="lede">Slippy maps of World of Warcraft, built from the game's own minimaps.</p>
+
+	<div class="editions">
+		<a class="edition" href="/retail/">
+			<div class="art" style="background-image: url(/img/retail.webp)"></div>
+			<h2>Retail</h2>
+			<p>World of Warcraft, Mists of Pandaria era</p>
+		</a>
+		<a class="edition" href="/forever/">
+			<div class="art" style="background-image: url(/img/forever.webp)"></div>
+			<h2>Forever</h2>
+			<p>World of Warcraft Forever</p>
+		</a>
+	</div>
+
+	<footer>
+		How it works: <a href="https://www.iamcal.com/world-of-mapcraft/">the original article</a>.
+		Map imagery &copy; Blizzard Entertainment.
+	</footer>
+</body>
+</html>

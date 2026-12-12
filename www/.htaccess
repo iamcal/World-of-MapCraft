@@ -1,0 +1,11 @@
+RewriteEngine on
+
+RewriteCond %{HTTP_HOST}	^www\.worldofmapcraft\.com$	[NC]
+RewriteRule ^/?(.*)$		https://worldofmapcraft.com/$1	[L,R=permanent]
+
+# Before /retail and /forever, the site lived at the root: /<map>/, /areas.php...
+# Anything that isn't a file here now lives under /retail/.
+RewriteCond %{REQUEST_URI}	!^/(retail|forever|img)/
+RewriteCond %{REQUEST_FILENAME}	!-f
+RewriteCond %{REQUEST_FILENAME}	!-d
+RewriteRule ^(.+)$		/retail/$1	[R=301,L]
