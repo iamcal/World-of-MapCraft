@@ -29,11 +29,11 @@
 		padding: 48px 20px 32px;
 		min-height: 100vh;
 	}
-	h1 {
-		margin: 0 0 6px;
-		font: 600 clamp(28px, 5vw, 44px)/1.1 Georgia, "Times New Roman", serif;
-		letter-spacing: 0.02em;
-		text-align: center;
+	h1 { margin: 0 0 10px; line-height: 0; text-align: center; }
+	h1 img {
+		width: min(480px, 88vw);       /* the 600px logo */
+		height: auto;
+		filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.6));
 	}
 	.lede { margin: 0 0 40px; color: var(--muted); text-align: center; }
 	.editions {
@@ -64,6 +64,12 @@
 		text-align: center;
 	}
 	.edition:hover h2 { color: var(--gold); }
+	.edition h2 img {
+		height: 37px; width: auto; vertical-align: middle;
+		margin: -3px 0 -3px;           /* the flourish hangs low: keep the caption level with Retail's */
+		transition: filter 0.15s;
+	}
+	.edition:hover h2 img { filter: brightness(1.15) drop-shadow(0 0 8px rgba(217, 180, 90, 0.35)); }
 	.edition p { margin: 0; color: var(--muted); text-align: center; }
 	footer { margin-top: auto; padding-top: 48px; color: var(--muted); font-size: 13px; line-height: 1.8; text-align: center; }
 	footer a { color: var(--gold); }
@@ -73,18 +79,18 @@
 </style>
 </head>
 <body>
-	<h1>World of MapCraft</h1>
+	<h1><img src="/img/logo.webp" alt="World of MapCraft" width="600" height="236"></h1>
 	<p class="lede">Slippy maps of World of Warcraft, built from the game's own minimaps.</p>
 
 	<div class="editions">
 		<a class="edition" href="/retail/">
 			<div class="art" style="background-image: url(/img/retail.webp)"></div>
 			<h2>Retail</h2>
-			<p>World of Warcraft, Mists of Pandaria era</p>
+			<p>World of Warcraft, Cataclysm era</p>
 		</a>
 		<a class="edition" href="/forever/">
 			<div class="art" style="background-image: url(/img/forever.webp)"></div>
-			<h2>Forever</h2>
+			<h2><img src="/img/forever-text.webp" alt="Forever" width="465" height="112"></h2>
 			<p>World of Warcraft Forever</p>
 		</a>
 	</div>
