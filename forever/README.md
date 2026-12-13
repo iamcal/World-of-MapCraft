@@ -186,6 +186,8 @@ cuts 256px WebP tiles in `{z}/{y}/{x}` layout (`dzsave --layout google`) into
 - `hide_other`: leave maps that aren't on the curated lists out of the sidebar.
 - `composites`: maps made by joining several terrain grids. `azeroth` is Kalimdor plus
   the Eastern Kingdoms, offset by (26, -7) tiles, over the minimaps' deep-ocean colour.
+- `world_order`: the sidebar order of the World maps after the composites (Azeroth);
+  world maps not listed follow by name.
 - `dungeons`: the dungeon list in display order, with level ranges, from Wowhead's WoW
   Forever dungeon overview. Scarlet Monastery and Maraudon wings are merged.
 

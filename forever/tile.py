@@ -329,7 +329,7 @@ def pages(config, tilesets, maps_by_id):
         out.append({**page, **{k: ts[k] for k in ('tiles', 'width', 'height', 'max_zoom')},
                     'background': ts.get('background')})
 
-    # world: composites first, then visible world maps by name
+    # world: composites first, then the other world maps
     for key, comp in sorted(config.get('composites', {}).items(), key=lambda kv: kv[1].get('order', 0)):
         if key in tilesets:
             add({'slug': slugify(key), 'label': comp['name'], 'name': comp['name'],
@@ -359,7 +359,10 @@ def pages(config, tilesets, maps_by_id):
             rest.append({'slug': v.get('slug') or slugify(v['name']), 'label': v['name'], 'name': v['name'],
                          'group': v['type'], 'map': v['map'], 'variant': key})
 
-    for p in sorted((p for p in rest if p['group'] == 'world'), key=lambda p: p['name']):
+    # in config's world_order, then any others by name
+    order = {n: i for i, n in enumerate(config.get('world_order', []))}
+    for p in sorted((p for p in rest if p['group'] == 'world'),
+                    key=lambda p: (order.get(p['name'], len(order)), p['name'])):
         add(p, tilesets[p.get('variant') or str(p['map'])])
 
     def add_curated(group):
