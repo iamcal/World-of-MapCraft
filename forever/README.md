@@ -112,6 +112,12 @@ appear there under `world/wmo/autogen-names/`.
   The listfile's tile names come from retail, and Forever reshaped some groups, so a
   group's tiles can overrun its box. Tile sets more than one tile larger than the box
   are clipped to it (this fixed Blackfathom Deeps), unless the filter says `clip: false`.
+  Forever also dropped groups from some retail WMOs, which renumbered every group after
+  them while the tiles kept their retail numbers: Stratholme lost seven around group
+  32, so from there each group's tiles are named for the group seven higher (the tile
+  sizes give it away: box 33 fits tile set 40, box 44 fits 51, and so on). The filter's
+  `tile_shift` fixes that. `WMOMinimapTexture.db2` doesn't help: it carries the same
+  retail numbering.
 - `placements.py` lists the WMOs a map places: `MODF` chunks in each terrain tile's
   `obj0` file, or in the WDT for maps with no terrain.
 - `compose.py` draws a map's placed WMOs over its terrain (scaled up to WMO
@@ -151,7 +157,8 @@ cuts 256px WebP tiles in `{z}/{y}/{x}` layout (`dzsave --layout google`) into
     Blackrock Spire takes group 69, a room that sits just above its floor band).
     `under` lists groups to draw beneath all the others, and `under_radius` trims them
     to that many pixels around the rest. `clip: false` turns off the tile clipping
-    described above (Stratholme). An empty substring applies the filter to every model.
+    described above. `tile_shift: [[from, add], ...]` makes group i >= from use the
+    tiles named for group i + add (Stratholme: `[[32, 7]]`). An empty substring applies the filter to every model.
   - `wmo_alpha: 0`: draw the terrain only; the models still decide the area.
   - `bounds` / `region`: world rectangles `[x0, z0, x1, z1]`. `bounds` limits which
     placements count; `region` also fixes the terrain area.

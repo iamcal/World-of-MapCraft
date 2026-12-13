@@ -114,6 +114,18 @@ def keep_group(i, box, f, flags=0):
     return True
 
 
+def tile_group(i, f):
+    """Which group's minimap tiles group i uses. Normally its own; f['tile_shift'],
+    [[from, add], ...], says group i >= from uses the tiles named for group i + add
+    (the last matching rule wins). Forever dropped groups from some retail WMOs, which
+    renumbered the groups after them, while the tiles kept their retail numbers."""
+    shift = 0
+    for start, add in (f or {}).get('tile_shift', ()):
+        if i >= start:
+            shift = add
+    return i + shift
+
+
 def build(c, wmo_name, only=None, exclude=None, zmin=None, zmax=None, labels=False, rotate=90,
           raw=False, filt=None):
     """Flatten a WMO. With raw=True, skip rotating and cropping and also return the
@@ -152,7 +164,7 @@ def build(c, wmo_name, only=None, exclude=None, zmin=None, zmax=None, labels=Fal
             continue
         if not keep_group(i, (x0, y0, z0, x1, y1, z1), filt, flags):
             continue
-        ims = images.get(i)
+        ims = images.get(tile_group(i, filt))
         if not ims:
             continue
         # group image: tile (x, y) at column x, rows counted up from the bottom, on a
