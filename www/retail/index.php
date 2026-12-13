@@ -144,22 +144,9 @@ $base_mop = 'https://cdn.iamcal.com/mapcraft/mopv1';
 	);
 
 
-	function format_pairs($p){
-		$num =( count($p)/2)-1;
-		$bits = array();
-		for ($i=$num; $i>=0; $i--){
-			$a = ($num-$i)*2;
-			$b = $a+1;
-			$bits[] = "$i: [$p[$a],$p[$b]]";
-		}
-		return implode(', ', $bits);
-	}
-
-
 	$map = $_GET['m'] ?? '';
 
 	if (!isset($hash[$map])) $map = '_';
-	$data = $hash[$map];
 
 	# the sidebar: sections of [slug, name, tag]
 	$sections = array(
@@ -306,6 +293,31 @@ $base_mop = 'https://cdn.iamcal.com/mapcraft/mopv1';
 	}
 
 	function h($s){ return htmlspecialchars($s, ENT_QUOTES); }
+
+	# every map's tile settings, for the viewer to switch between without a reload
+	function layers_obj($p){
+		$num = (count($p) / 2) - 1;
+		$out = array();
+		for ($i = $num; $i >= 0; $i--){
+			$a = ($num - $i) * 2;
+			$out[$i] = array($p[$a], $p[$a + 1]);
+		}
+		return (object) $out;
+	}
+	$names = array();
+	foreach ($sections as $entries){
+		foreach ($entries as $e) $names[$e[0]] = $e[1];
+	}
+	$all = array();
+	foreach ($hash as $k => $d){
+		$all[$k] = array(
+			'stem'		=> $d[0],
+			'center'	=> array($d[2], $d[1]),
+			'bgcolor'	=> $d[3],
+			'layers'	=> layers_obj($d[4]),
+			'name'		=> $names[$k] ?? '',
+		);
+	}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -316,7 +328,7 @@ $base_mop = 'https://cdn.iamcal.com/mapcraft/mopv1';
 <link rel="stylesheet" href="/retail/lib/leaflet/leaflet.css">
 <link rel="stylesheet" href="/retail/viewer.css?v=2">
 <script src="/retail/lib/leaflet/leaflet.js"></script>
-<script src="/retail/map.js?v=4"></script>
+<script src="/retail/map.js?v=6"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-25SXS0KSWM"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -326,12 +338,8 @@ $base_mop = 'https://cdn.iamcal.com/mapcraft/mopv1';
   gtag('config', 'G-25SXS0KSWM');
 </script>
 <script>
-var tiles_config = {
-	stem		: '<?=$data[0]?>',
-	center		: [<?=$data[2]?>, <?=$data[1]?>],
-	bgcolor		: '<?=$data[3]?>',
-	layers		: { <?=format_pairs($data[4])?> }
-};
+var MAPS = <?=json_encode($all, JSON_UNESCAPED_SLASHES)?>;
+var CURRENT = <?=json_encode($map)?>;
 
 </script>
 </head>
@@ -352,7 +360,7 @@ var tiles_config = {
 	$cls = $e[0] == $map ? ' class="active"' : '';
 	$tag = isset($e[2]) ? '<small>'.h($e[2]).'</small>' : '';
 ?>
-			<a href="<?=$url?>"<?=$cls?> data-search="<?=h(strtolower($e[1]))?>"><span><?=h($e[1])?></span><?=$tag?></a>
+			<a href="<?=$url?>"<?=$cls?> data-slug="<?=h($e[0])?>" data-search="<?=h(strtolower($e[1]))?>"><span><?=h($e[1])?></span><?=$tag?></a>
 <?php } ?>
 		</section>
 <?php } ?>
