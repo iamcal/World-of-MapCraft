@@ -37,6 +37,9 @@ WORK = os.path.join(HERE, 'work')
 # The web docroot: $FOREVER_SITE, or work/site when that's unset.
 SITE_ROOT = os.environ.get('FOREVER_SITE') or os.path.join(os.path.dirname(os.path.abspath(__file__)), 'work', 'site')
 DEFAULT_OUT = os.path.join(SITE_ROOT, 'forever')
+# maps.json (the viewer's page list) and tilesets.json (what's been built) live in git,
+# beside the viewer; the tiles themselves are served from S3 (see upload.py).
+INDEX_DIR = os.path.join(HERE, '..', 'www', 'forever')
 TERRAIN_PX = 512
 
 INSTANCE_TYPES = {0: 'world', 1: 'dungeon', 2: 'raid', 3: 'battleground', 4: 'arena', 5: 'scenario'}
@@ -307,6 +310,15 @@ def stamp():
     return time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime())
 
 
+def version(ts, out):
+    """A tile set's version, part of its tile URL so a rebuild never meets a cached copy:
+    its build time as YYYYMMDDHHMM, or the tile folder's age for sets built before
+    build times were recorded."""
+    if ts.get('built'):
+        return time.strftime('%Y%m%d%H%M', time.strptime(ts['built'], '%Y-%m-%d %H:%M UTC'))
+    return time.strftime('%Y%m%d%H%M', time.gmtime(os.path.getmtime(os.path.join(out, 'tiles', ts['tiles']))))
+
+
 def slugify(name):
     """'Temple of Atal'Hakkar (Sunken Temple)' -> 'temple-of-atal-hakkar',
     "Shaper's Terrace" -> 'shapers-terrace' (a possessive 's keeps its s)"""
@@ -328,7 +340,7 @@ def pages(config, tilesets, maps_by_id):
         if slug in used:
             slug = page['slug'] = f"{slug}-{page.get('map', len(used))}"
         used.add(slug)
-        out.append({**page, **{k: ts[k] for k in ('tiles', 'width', 'height', 'max_zoom')},
+        out.append({**page, **{k: ts[k] for k in ('tiles', 'v', 'width', 'height', 'max_zoom')},
                     'background': ts.get('background')})
 
     # world: composites first, then the other world maps
@@ -415,7 +427,7 @@ def main():
     want = set(a.maps)
 
     # tilesets.json: what's been built, keyed by tiles folder (map ID or composite key)
-    ts_path = os.path.join(a.out, 'tilesets.json')
+    ts_path = os.path.join(INDEX_DIR, 'tilesets.json')
     tilesets = json.load(open(ts_path)) if os.path.exists(ts_path) else {}
 
     built = set()
@@ -465,8 +477,12 @@ def main():
                   f"z0-{info['max_zoom']} {time.time() - t0:.0f}s")
             json.dump(tilesets, open(ts_path, 'w'), indent=1)
 
-    index = {'default': slugify(config.get('default', 'azeroth')), 'pages': pages(config, tilesets, maps_by_id)}
-    json.dump(index, open(os.path.join(a.out, 'maps.json'), 'w'), indent=1)
+    for ts in tilesets.values():
+        ts['v'] = version(ts, a.out)
+    json.dump(tilesets, open(ts_path, 'w'), indent=1)
+    index = {'default': slugify(config.get('default', 'azeroth')), 'tile_url': config['tile_url'],
+             'pages': pages(config, tilesets, maps_by_id)}
+    json.dump(index, open(os.path.join(INDEX_DIR, 'maps.json'), 'w'), indent=1)
     print(f"maps.json: {len(index['pages'])} pages")
 
     # keep the review page in step: redo the cards of whatever was just built

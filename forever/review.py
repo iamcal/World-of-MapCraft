@@ -125,8 +125,9 @@ def main():
     config = json.load(open(os.path.join(HERE, 'config.json')))
     tile.DEFAULTS.update(config.get('defaults', {}))
     maps_by_id = {m['ID']: m for m in json.load(open(os.path.join(WORK, 'maps.json')))}
-    pages = json.load(open(os.path.join(SITE, 'maps.json')))['pages']
-    tilesets = json.load(open(os.path.join(SITE, 'tilesets.json')))
+    index = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'www', 'forever')
+    pages = json.load(open(os.path.join(index, 'maps.json')))['pages']
+    tilesets = json.load(open(os.path.join(index, 'tilesets.json')))
     os.makedirs(os.path.join(a.out, 'img'), exist_ok=True)
 
     cards = []

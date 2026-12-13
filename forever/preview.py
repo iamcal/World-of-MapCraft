@@ -6,7 +6,7 @@ full-resolution pixel coordinates, for choosing crops and spotting dead zones.
     python3 preview.py the-deadmines [--size 1000] [--grid 500] [--out FILE]
     python3 preview.py --sheet slug1 slug2 ... --out sheet.png   # several, small
 
-Reads <out>/maps.json and <out>/tiles/ (default $FOREVER_SITE/forever).
+Reads ../www/forever/maps.json and <out>/tiles/ (default $FOREVER_SITE/forever).
 """
 
 import argparse
@@ -70,7 +70,7 @@ def main():
     ap.add_argument('--out')
     a = ap.parse_args()
 
-    pages = {p['slug']: p for p in json.load(open(os.path.join(OUT, 'maps.json')))['pages']}
+    pages = {p['slug']: p for p in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'www', 'forever', 'maps.json')))['pages']}
     if a.source:
         src = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'work', 'flats',
                                       a.source + '.png')).convert('RGBA')

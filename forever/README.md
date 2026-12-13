@@ -75,17 +75,30 @@ To read a local install instead, pass `--local /path/to/install` (the folder hol
     cd forever
     python3 extract.py          # map list + terrain minimap tiles -> work/maps.json, work/pngs/
     python3 compose.py --auto   # dungeons: WMO minimaps over terrain -> work/flats/
-    python3 tile.py             # tile pyramids + maps.json -> $FOREVER_SITE/forever/
+    python3 tile.py             # tile pyramids -> $FOREVER_SITE/forever/tiles/;
+                                #   maps.json + tilesets.json -> ../www/forever/
+    python3 upload.py           # new tile sets -> S3 (cdn.iamcal.com/mapcraft/forever/)
     ./deploy.sh                 # copy the site (../www/) to the docroot, beside the tiles
 
 The docroot is `$FOREVER_SITE` (the web server's document root, with the Forever
 viewer at `forever/` and the review pages at `review/`); unset, everything goes to
 `work/site/`. `deploy.sh` also takes the docroot as its argument.
 
+The viewer loads its tiles from S3, through `cdn.iamcal.com` (config's `tile_url` and
+`s3`), not from the docroot: the local tiles are for the review and preview pages, and
+for `upload.py` to copy. Each tile set's URL includes its version `v` (its build time,
+from `tilesets.json`), so a rebuilt map gets fresh URLs and the CDN never serves stale
+tiles. `upload.py` uploads every set whose version isn't on S3 yet (or the sets named),
+as public-read `image/webp` with a year-long immutable cache header (the bucket grants
+reads per object, by ACL), using boto3 and the AWS profile `mapcraft`, whose policy
+needs `s3:PutObject`, `s3:PutObjectAcl` and `s3:ListBucket` on the prefix. Old versions stay put: the live site uses them until it pulls the new
+`maps.json`. `maps.json` (the viewer's page list) and `tilesets.json` (what's been
+built) are committed, so publishing a map is: build, upload, commit, pull.
+
 `extract.py` and `tile.py` take map names (`Directory` or ID) to work on just those,
 e.g. `python3 tile.py 36 azeroth`. `tile.py --index-only` rewrites `maps.json` from
-`config.json` without rebuilding tiles. `tile.py -o DIR` writes somewhere other than the
-preview site.
+`config.json` without rebuilding tiles. `tile.py -o DIR` writes the tiles somewhere other
+than the docroot.
 
 ### Terrain
 
@@ -222,8 +235,9 @@ keeps its s, and other runs of punctuation and spaces become one dash. So
 
 `../www/forever/` holds a Leaflet viewer with a local copy of Leaflet 1.9.4. Pages are paths
 (`/forever/the-hall-of-thanes`), with the view in the hash (`#<zoom>/<x>/<y>`, in
-full-resolution pixels). `www/forever/.htaccess` sends those paths to `index.html`, and
-answers for tiles libvips skipped (fully transparent) with a shared empty tile. It's set up
+full-resolution pixels). `www/forever/.htaccess` sends those paths to `index.html`. Tiles
+libvips skipped (fully transparent) aren't on S3, so the viewer shows the shared
+`empty.webp` for any tile that fails to load. It's set up
 for `/forever/`; to serve it from somewhere else, change `<base href>` in its
 `index.html` and `RewriteBase` in its `.htaccess`.
 

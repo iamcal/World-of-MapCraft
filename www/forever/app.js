@@ -46,6 +46,7 @@
 	});
 
 	var pages = {};
+	var tileURL = 'tiles/{tiles}/';   // replaced by maps.json's tile_url
 	var current = null;
 	var layer = null;
 	var links = {};
@@ -75,14 +76,20 @@
 			map.setMinZoom(0);
 			map.setMaxZoom(p.max_zoom + 2);
 			var bounds = L.latLngBounds(toLatLng(p, 0, p.height), toLatLng(p, p.width, 0));
-			layer = L.tileLayer('tiles/' + p.tiles + '/{z}/{y}/{x}.webp', {
+			// tile_url is a template like https://cdn.../{tiles}/{v}/: v is the tile set's
+			// build, so a rebuilt map never picks up stale cached tiles
+			var base = tileURL.replace('{tiles}', p.tiles).replace('{v}', p.v);
+			layer = L.tileLayer(base + '{z}/{y}/{x}.webp', {
 				minZoom: 0,
 				maxNativeZoom: p.max_zoom,
 				maxZoom: p.max_zoom + 2,
 				tileSize: 256,
 				noWrap: true,
 				bounds: bounds,
-				keepBuffer: 4
+				keepBuffer: 4,
+				// libvips leaves fully transparent tiles out, and S3 answers for them with
+				// an error, so stand in the shared empty tile
+				errorTileUrl: 'empty.webp'
 			}).addTo(map);
 			document.getElementById('map').style.background =
 				p.background ? 'rgb(' + p.background.join(',') + ')' : '';
@@ -200,6 +207,7 @@
 
 	fetch('maps.json').then(function (r) { return r.json(); }).then(function (data) {
 		if (data.default) DEFAULT = data.default;
+		if (data.tile_url) tileURL = data.tile_url;
 		data.pages.forEach(function (p) { pages[p.slug] = p; });
 		buildList(data.pages);
 		readLocation();

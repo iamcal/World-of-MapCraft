@@ -1,0 +1,947 @@
+{
+ "default": "azeroth",
+ "tile_url": "https://cdn.iamcal.com/mapcraft/forever/{tiles}/{v}/",
+ "pages": [
+  {
+   "slug": "azeroth",
+   "label": "Azeroth",
+   "name": "Azeroth",
+   "group": "world",
+   "tiles": "azeroth",
+   "v": "202612130134",
+   "width": 27136,
+   "height": 23552,
+   "max_zoom": 7,
+   "background": [
+    5,
+    5,
+    6
+   ]
+  },
+  {
+   "slug": "zephras-isle",
+   "label": "Zephras Isle",
+   "name": "Zephras Isle",
+   "group": "world",
+   "map": 2991,
+   "tiles": "2991",
+   "v": "202612122144",
+   "width": 2560,
+   "height": 3584,
+   "max_zoom": 4,
+   "background": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "slug": "ironforge",
+   "label": "Ironforge",
+   "name": "Ironforge",
+   "group": "world",
+   "map": 0,
+   "variant": "0-ironforge",
+   "tiles": "0-ironforge",
+   "v": "202612122144",
+   "width": 1168,
+   "height": 1054,
+   "max_zoom": 3,
+   "background": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "slug": "deeprun-tram",
+   "label": "Deeprun Tram",
+   "name": "Deeprun Tram",
+   "group": "world",
+   "map": 369,
+   "tiles": "369",
+   "v": "202612122143",
+   "width": 5194,
+   "height": 819,
+   "max_zoom": 5,
+   "background": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "slug": "undercity",
+   "label": "Undercity",
+   "name": "Undercity",
+   "group": "world",
+   "map": 0,
+   "variant": "0-undercity",
+   "tiles": "0-undercity",
+   "v": "202612122144",
+   "width": 1484,
+   "height": 1267,
+   "max_zoom": 3,
+   "background": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "slug": "the-hall-of-thanes",
+   "label": "The Hall of Thanes (13-18)",
+   "name": "The Hall of Thanes",
+   "group": "dungeon",
+   "map": 3065,
+   "tag": "13-18",
+   "levels": [
+    13,
+    18
+   ],
+   "size": null,
+   "kind": "new",
+   "tiles": "3065",
+   "v": "202612122209",
+   "width": 933,
+   "height": 1012,
+   "max_zoom": 2,
+   "background": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "slug": "ragefire-chasm",
+   "label": "Ragefire Chasm (13-18)",
+   "name": "Ragefire Chasm",
+   "group": "dungeon",
+   "map": 389,
+   "tag": "13-18",
+   "levels": [
+    13,
+    18
+   ],
+   "size": null,
+   "kind": "classic",
+   "tiles": "389",
+   "v": "202612122143",
+   "width": 765,
+   "height": 1035,
+   "max_zoom": 3,
+   "background": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "slug": "ruins-of-lordaeron",
+   "label": "Ruins of Lordaeron (15-20)",
+   "name": "Ruins of Lordaeron",
+   "group": "dungeon",
+   "map": 2999,
+   "tag": "15-20",
+   "levels": [
+    15,
+    20
+   ],
+   "size": null,
+   "kind": "new",
+   "tiles": "2999",
+   "v": "202612122144",
+   "width": 1600,
+   "height": 1700,
+   "max_zoom": 3,
+   "background": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "slug": "wailing-caverns",
+   "label": "Wailing Caverns (15-25)",
+   "name": "Wailing Caverns",
+   "group": "dungeon",
+   "map": 43,
+   "tag": "15-25",
+   "levels": [
+    15,
+    25
+   ],
+   "size": null,
+   "kind": "classic",
+   "tiles": "43",
+   "v": "202612122143",
+   "width": 1811,
+   "height": 1150,
+   "max_zoom": 3,
+   "background": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "slug": "the-deadmines",
+   "label": "The Deadmines (18-23)",
+   "name": "The Deadmines",
+   "group": "dungeon",
+   "map": 36,
+   "tag": "18-23",
+   "levels": [
+    18,
+    23
+   ],
+   "size": null,
+   "kind": "classic",
+   "tiles": "36",
+   "v": "202612130124",
+   "width": 1413,
+   "height": 1284,
+   "max_zoom": 3,
+   "background": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "slug": "shadowfang-keep",
+   "label": "Shadowfang Keep (22-30)",
+   "name": "Shadowfang Keep",
+   "group": "dungeon",
+   "map": 33,
+   "tag": "22-30",
+   "levels": [
+    22,
+    30
+   ],
+   "size": null,
+   "kind": "classic",
+   "tiles": "33",
+   "v": "202612122211",
+   "width": 1309,
+   "height": 500,
+   "max_zoom": 3,
+   "background": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "slug": "the-stockade",
+   "label": "The Stockade (22-30)",
+   "name": "The Stockade",
+   "group": "dungeon",
+   "map": 34,
+   "tag": "22-30",
+   "levels": [
+    22,
+    30
+   ],
+   "size": null,
+   "kind": "classic",
+   "tiles": "34",
+   "v": "202612122143",
+   "width": 601,
+   "height": 409,
+   "max_zoom": 2,
+   "background": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "slug": "excavation-site-wetlands",
+   "label": "Excavation Site: Wetlands (24-29)",
+   "name": "Excavation Site: Wetlands",
+   "group": "dungeon",
+   "map": 2998,
+   "tag": "24-29",
+   "levels": [
+    24,
+    29
+   ],
+   "size": null,
+   "kind": "new",
+   "tiles": "2998",
+   "v": "202612122204",
+   "width": 1080,
+   "height": 460,
+   "max_zoom": 3,
+   "background": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "slug": "blackfathom-deeps",
+   "label": "Blackfathom Deeps (24-32)",
+   "name": "Blackfathom Deeps",
+   "group": "dungeon",
+   "map": 48,
+   "tag": "24-32",
+   "levels": [
+    24,
+    32
+   ],
+   "size": null,
+   "kind": "classic",
+   "tiles": "48",
+   "v": "202612122143",
+   "width": 1848,
+   "height": 1617,
+   "max_zoom": 3,
+   "background": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "slug": "city-of-dalaran",
+   "label": "City of Dalaran (28-33)",
+   "name": "City of Dalaran",
+   "group": "dungeon",
+   "map": 2959,
+   "tag": "28-33",
+   "levels": [
+    28,
+    33
+   ],
+   "size": null,
+   "kind": "new",
+   "tiles": "2959",
+   "v": "202612122211",
+   "width": 2384,
+   "height": 1665,
+   "max_zoom": 4,
+   "background": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "slug": "scarlet-monastery",
+   "label": "Scarlet Monastery (28-45)",
+   "name": "Scarlet Monastery",
+   "group": "dungeon",
+   "map": 189,
+   "tag": "28-45",
+   "levels": [
+    28,
+    45
+   ],
+   "size": null,
+   "kind": "classic",
+   "tiles": "189",
+   "v": "202612122143",
+   "width": 1987,
+   "height": 1618,
+   "max_zoom": 3,
+   "background": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "slug": "gnomeregan",
+   "label": "Gnomeregan (29-38)",
+   "name": "Gnomeregan",
+   "group": "dungeon",
+   "map": 90,
+   "tag": "29-38",
+   "levels": [
+    29,
+    38
+   ],
+   "size": null,
+   "kind": "classic",
+   "tiles": "90",
+   "v": "202612122143",
+   "width": 1791,
+   "height": 1422,
+   "max_zoom": 3,
+   "background": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "slug": "razorfen-kraul",
+   "label": "Razorfen Kraul (30-40)",
+   "name": "Razorfen Kraul",
+   "group": "dungeon",
+   "map": 47,
+   "tag": "30-40",
+   "levels": [
+    30,
+    40
+   ],
+   "size": null,
+   "kind": "classic",
+   "tiles": "47",
+   "v": "202612122143",
+   "width": 1299,
+   "height": 609,
+   "max_zoom": 3,
+   "background": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "slug": "the-drowned-city",
+   "label": "The Drowned City (35-40)",
+   "name": "The Drowned City",
+   "group": "dungeon",
+   "map": 2970,
+   "tag": "35-40",
+   "levels": [
+    35,
+    40
+   ],
+   "size": null,
+   "kind": "new",
+   "tiles": "2970",
+   "v": "202612122143",
+   "width": 2048,
+   "height": 1024,
+   "max_zoom": 3,
+   "background": [
+    5,
+    8,
+    8
+   ]
+  },
+  {
+   "slug": "krol-dok-stronghold",
+   "label": "Krol'dok Stronghold (40-45)",
+   "name": "Krol'dok Stronghold",
+   "group": "dungeon",
+   "map": 3039,
+   "tag": "40-45",
+   "levels": [
+    40,
+    45
+   ],
+   "size": null,
+   "kind": "new",
+   "tiles": "3039",
+   "v": "202612122144",
+   "width": 3691,
+   "height": 2800,
+   "max_zoom": 4,
+   "background": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "slug": "razorfen-downs",
+   "label": "Razorfen Downs (40-50)",
+   "name": "Razorfen Downs",
+   "group": "dungeon",
+   "map": 129,
+   "tag": "40-50",
+   "levels": [
+    40,
+    50
+   ],
+   "size": null,
+   "kind": "classic",
+   "tiles": "129",
+   "v": "202612122143",
+   "width": 1047,
+   "height": 704,
+   "max_zoom": 3,
+   "background": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "slug": "uldaman",
+   "label": "Uldaman (42-52)",
+   "name": "Uldaman",
+   "group": "dungeon",
+   "map": 70,
+   "tag": "42-52",
+   "levels": [
+    42,
+    52
+   ],
+   "size": null,
+   "kind": "classic",
+   "tiles": "70",
+   "v": "202612122143",
+   "width": 1069,
+   "height": 1107,
+   "max_zoom": 3,
+   "background": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "slug": "zul-farrak",
+   "label": "Zul'Farrak (44-54)",
+   "name": "Zul'Farrak",
+   "group": "dungeon",
+   "map": 209,
+   "tag": "44-54",
+   "levels": [
+    44,
+    54
+   ],
+   "size": null,
+   "kind": "classic",
+   "tiles": "209",
+   "v": "202612122228",
+   "width": 1796,
+   "height": 1740,
+   "max_zoom": 3,
+   "background": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "slug": "maraudon",
+   "label": "Maraudon (45-57)",
+   "name": "Maraudon",
+   "group": "dungeon",
+   "map": 349,
+   "tag": "45-57",
+   "levels": [
+    45,
+    57
+   ],
+   "size": null,
+   "kind": "classic",
+   "tiles": "349",
+   "v": "202612122143",
+   "width": 2203,
+   "height": 2652,
+   "max_zoom": 4,
+   "background": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "slug": "alcaz-prison",
+   "label": "Alcaz Prison (48-53)",
+   "name": "Alcaz Prison",
+   "group": "dungeon",
+   "map": 2994,
+   "tag": "48-53",
+   "levels": [
+    48,
+    53
+   ],
+   "size": null,
+   "kind": "new",
+   "tiles": "2994",
+   "v": "202612122228",
+   "width": 568,
+   "height": 548,
+   "max_zoom": 2,
+   "background": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "slug": "temple-of-atal-hakkar",
+   "label": "Temple of Atal'Hakkar (Sunken Temple) (50-60)",
+   "name": "Temple of Atal'Hakkar (Sunken Temple)",
+   "group": "dungeon",
+   "map": 109,
+   "tag": "50-60",
+   "levels": [
+    50,
+    60
+   ],
+   "size": null,
+   "kind": "classic",
+   "tiles": "109",
+   "v": "202612122143",
+   "width": 2008,
+   "height": 924,
+   "max_zoom": 3,
+   "background": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "slug": "blackrock-depths",
+   "label": "Blackrock Depths (52-60)",
+   "name": "Blackrock Depths",
+   "group": "dungeon",
+   "map": 230,
+   "tag": "52-60",
+   "levels": [
+    52,
+    60
+   ],
+   "size": null,
+   "kind": "classic",
+   "tiles": "230",
+   "v": "202612122143",
+   "width": 2218,
+   "height": 2448,
+   "max_zoom": 4,
+   "background": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "slug": "blackmaw-hold",
+   "label": "Blackmaw Hold (55-60)",
+   "name": "Blackmaw Hold",
+   "group": "dungeon",
+   "map": 2974,
+   "tag": "55-60",
+   "levels": [
+    55,
+    60
+   ],
+   "size": null,
+   "kind": "new",
+   "tiles": "2974",
+   "v": "202612122232",
+   "width": 3099,
+   "height": 1176,
+   "max_zoom": 4,
+   "background": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "slug": "lower-blackrock-spire",
+   "label": "Lower Blackrock Spire (55-60)",
+   "name": "Lower Blackrock Spire",
+   "group": "dungeon",
+   "map": 229,
+   "tag": "55-60",
+   "levels": [
+    55,
+    60
+   ],
+   "size": null,
+   "kind": "classic",
+   "tiles": "229-lower",
+   "v": "202612122235",
+   "width": 1828,
+   "height": 928,
+   "max_zoom": 3,
+   "background": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "slug": "shapers-terrace",
+   "label": "Shaper's Terrace (58-60)",
+   "name": "Shaper's Terrace",
+   "group": "dungeon",
+   "map": 3001,
+   "tag": "58-60",
+   "levels": [
+    58,
+    60
+   ],
+   "size": null,
+   "kind": "new",
+   "tiles": "3001",
+   "v": "202612122236",
+   "width": 2823,
+   "height": 1547,
+   "max_zoom": 4,
+   "background": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "slug": "upper-blackrock-spire",
+   "label": "Upper Blackrock Spire (58-60)",
+   "name": "Upper Blackrock Spire",
+   "group": "dungeon",
+   "map": 229,
+   "tag": "58-60",
+   "levels": [
+    58,
+    60
+   ],
+   "size": null,
+   "kind": "classic",
+   "tiles": "229-upper",
+   "v": "202612122235",
+   "width": 958,
+   "height": 710,
+   "max_zoom": 2,
+   "background": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "slug": "dire-maul",
+   "label": "Dire Maul (58-60)",
+   "name": "Dire Maul",
+   "group": "dungeon",
+   "map": 429,
+   "tag": "58-60",
+   "levels": [
+    58,
+    60
+   ],
+   "size": null,
+   "kind": "classic",
+   "tiles": "429",
+   "v": "202612122143",
+   "width": 3692,
+   "height": 2625,
+   "max_zoom": 4,
+   "background": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "slug": "scholomance",
+   "label": "Scholomance (58-60)",
+   "name": "Scholomance",
+   "group": "dungeon",
+   "map": 289,
+   "tag": "58-60",
+   "levels": [
+    58,
+    60
+   ],
+   "size": null,
+   "kind": "classic",
+   "tiles": "289",
+   "v": "202612122143",
+   "width": 611,
+   "height": 760,
+   "max_zoom": 2,
+   "background": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "slug": "stratholme",
+   "label": "Stratholme (58-60)",
+   "name": "Stratholme",
+   "group": "dungeon",
+   "map": 329,
+   "tag": "58-60",
+   "levels": [
+    58,
+    60
+   ],
+   "size": null,
+   "kind": "classic",
+   "tiles": "329",
+   "v": "202612130129",
+   "width": 1741,
+   "height": 1527,
+   "max_zoom": 3,
+   "background": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "slug": "the-barrow-deeps",
+   "label": "The Barrow Deeps (10m)",
+   "name": "The Barrow Deeps",
+   "group": "raid",
+   "map": 3052,
+   "tag": "10m",
+   "levels": null,
+   "size": 10,
+   "kind": null,
+   "tiles": "3052",
+   "v": "202612122149",
+   "width": 2581,
+   "height": 2475,
+   "max_zoom": 4,
+   "background": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "slug": "hyjal-summit",
+   "label": "Hyjal Summit (20m)",
+   "name": "Hyjal Summit",
+   "group": "raid",
+   "map": 2981,
+   "tag": "20m",
+   "levels": null,
+   "size": 20,
+   "kind": null,
+   "tiles": "2981",
+   "v": "202612122340",
+   "width": 7547,
+   "height": 2641,
+   "max_zoom": 5,
+   "background": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "slug": "onyxias-lair",
+   "label": "Onyxia's Lair (40m)",
+   "name": "Onyxia's Lair",
+   "group": "raid",
+   "map": 249,
+   "tag": "40m",
+   "levels": null,
+   "size": 40,
+   "kind": null,
+   "tiles": "249",
+   "v": "202612122143",
+   "width": 546,
+   "height": 562,
+   "max_zoom": 2,
+   "background": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "slug": "warsong-gulch",
+   "label": "Warsong Gulch (10-60)",
+   "name": "Warsong Gulch",
+   "group": "battleground",
+   "map": 489,
+   "tag": "10-60",
+   "levels": [
+    10,
+    60
+   ],
+   "size": null,
+   "kind": null,
+   "tiles": "489",
+   "v": "202612122243",
+   "width": 824,
+   "height": 779,
+   "max_zoom": 2,
+   "background": [
+    24,
+    22,
+    24
+   ]
+  },
+  {
+   "slug": "arathi-basin",
+   "label": "Arathi Basin (20-60)",
+   "name": "Arathi Basin",
+   "group": "battleground",
+   "map": 529,
+   "tag": "20-60",
+   "levels": [
+    20,
+    60
+   ],
+   "size": null,
+   "kind": null,
+   "tiles": "529",
+   "v": "202612122241",
+   "width": 791,
+   "height": 782,
+   "max_zoom": 2,
+   "background": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "slug": "darkspear-islands",
+   "label": "Darkspear Islands (30-60)",
+   "name": "Darkspear Islands",
+   "group": "battleground",
+   "map": 2997,
+   "tag": "30-60",
+   "levels": [
+    30,
+    60
+   ],
+   "size": null,
+   "kind": null,
+   "tiles": "2997",
+   "v": "202612122247",
+   "width": 980,
+   "height": 1200,
+   "max_zoom": 3,
+   "background": [
+    5,
+    8,
+    8
+   ]
+  },
+  {
+   "slug": "alterac-valley",
+   "label": "Alterac Valley (51-60)",
+   "name": "Alterac Valley",
+   "group": "battleground",
+   "map": 30,
+   "tag": "51-60",
+   "levels": [
+    51,
+    60
+   ],
+   "size": null,
+   "kind": null,
+   "tiles": "30",
+   "v": "202612122249",
+   "width": 784,
+   "height": 2363,
+   "max_zoom": 4,
+   "background": [
+    0,
+    0,
+    0
+   ]
+  }
+ ]
+}

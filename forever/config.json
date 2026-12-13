@@ -1,7 +1,9 @@
 {
-	"_about": "Per-map settings for tile.py. 'maps' is keyed by Map.db2 ID. hide: built but left out of the viewer's list (still reachable by URL). name/type: override Map.db2. cull: terrain tiles to drop, as 'XX_YY'. source: 'terrain' or 'flat' (a composed WMO image from compose.py); default is flat when one exists. compose: options for compose.py --auto (terrain: false to leave terrain out, margin in yards, only_wmo: path substrings). world_order: the world maps after the composites, in sidebar order (any others follow by name). 'composites' join several maps' terrain grids into one map: offset is in terrain tiles, added to each part's own grid position.",
+	"_about": "Per-map settings for tile.py. 'maps' is keyed by Map.db2 ID. hide: built but left out of the viewer's list (still reachable by URL). name/type: override Map.db2. cull: terrain tiles to drop, as 'XX_YY'. source: 'terrain' or 'flat' (a composed WMO image from compose.py); default is flat when one exists. compose: options for compose.py --auto (terrain: false to leave terrain out, margin in yards, only_wmo: path substrings). tile_url: where the viewer loads tiles, {tiles} and {v} (the tile set's build) filled in; s3: where upload.py puts them. world_order: the world maps after the composites, in sidebar order (any others follow by name). 'composites' join several maps' terrain grids into one map: offset is in terrain tiles, added to each part's own grid position.",
 
 	"default": "azeroth",
+	"tile_url": "https://cdn.iamcal.com/mapcraft/forever/{tiles}/{v}/",
+	"s3": "s3://iamcal-misc/mapcraft/forever",
 	"world_order": ["Zephras Isle", "Ironforge", "Deeprun Tram", "Undercity"],
 
 	"hide_other": true,
