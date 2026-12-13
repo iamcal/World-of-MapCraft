@@ -69,8 +69,8 @@
 		"azeroth": {
 			"name": "Azeroth", "type": "world", "order": -1, "background": [5, 5, 6],
 			"parts": [
-				{"map": 1, "offset": [0, 0], "note": "cull: stray island + border top-left, islands off the south-east, border artifact north-east",
-				 "cull": ["00_00", "01_00", "02_00", "00_01", "01_01", "02_01", "00_02", "01_02", "02_02", "40_53", "41_53", "40_54", "41_54", "40_55", "41_55", "45_20", "46_20", "47_20"]},
+				{"map": 1, "offset": [0, 0], "note": "cull: stray island + border top-left, border artifact north-east (the South Seas islands off the south-east are real and stay)",
+				 "cull": ["00_00", "01_00", "02_00", "00_01", "01_01", "02_01", "00_02", "01_02", "02_02", "45_20", "46_20", "47_20"]},
 				{"map": 0, "offset": [32, -7], "note": "cull: island off the south-west",
 				 "cull": ["25_55", "26_55", "27_55", "25_56", "26_56", "27_56", "25_57", "26_57", "27_57"]}
 			]
