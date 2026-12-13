@@ -22,12 +22,14 @@ import random
 
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
-W_BOX = (140, 165, 380, 392)       # work area around the big W of WARCRAFT
+W_BOX = (110, 140, 430, 400)       # work area around the big W of WARCRAFT
 # the W itself: clear of the A's left leg (leaning in from the right) and of the
 # plaque border's scrollwork under its bottom-left corner
-W_SHAPE = [(152, 172), (368, 172), (368, 212), (334, 381), (196, 381), (196, 374), (152, 374)]
+W_SHAPE = [(152, 172), (368, 172), (368, 212), (330, 381), (196, 381), (196, 374), (152, 374)]
+A_ZONE = [(330, 205), (430, 205), (430, 392), (330, 392)]   # where the A is, beside the W
 R_BOX = (425, 195, 565, 392)       # work area around the R
-R_LEG = [(482, 316), (543, 316), (543, 392), (482, 392)]   # the R's leg, below its bowl
+# the R's leg, below its bowl: up to the C's left edge, then following its curve down
+R_LEG = [(482, 316), (549, 316), (549, 356), (557, 372), (557, 392), (482, 392)]
 TM_BOX = (1026, 200, 1054, 228)    # the (R) mark
 FIELD_SAMPLE = (1034, 228, 1096, 344)   # clean field right of the T, for texture
 SHADOW = (3, 9, 24)                # the colour letters' shadows fall to on the field
@@ -50,6 +52,21 @@ def letter_mask(im):
 def dark_mask(im, level=60):
     """Shadowed field: dark pixels."""
     return im.convert('L').point(lambda v: 255 if v < level else 0)
+
+
+def shadow_mask(im, level=90):
+    """Letter shadows on the field: darkish and tinted blue. The border's outlines
+    are brown-black, so they don't count."""
+    r, g, b, a = im.split()
+    dark = im.convert('L').point(lambda v: 255 if v < level else 0)
+    blue = ImageChops.subtract(b, r).point(lambda v: 255 if v > 6 else 0)
+    return ImageChops.multiply(dark, blue)
+
+
+def thin_letter_mask(im):
+    """Like letter_mask but keeps thin slivers too (no smoothing)."""
+    r, g, b, a = im.split()
+    return ImageChops.multiply(ImageChops.subtract(r, b).point(lambda v: 255 if v > 18 else 0), a)
 
 
 def grow(m, px):
@@ -100,10 +117,12 @@ def field_detail(src, size, seed=1):
     return out.filter(ImageFilter.GaussianBlur(0.6))
 
 
-def rebuild_field(src, area, hole, avoid, seed=1):
-    """New field for the hole: smooth colour from clean field around it, plus mottling."""
+def rebuild_field(src, area, hole, avoid, seed=1, in_shadow=False):
+    """New field for the hole: smooth colour from the field around it, plus mottling.
+    Shadowed pixels are left out of the sample unless the hole itself sits in shadow."""
     rgb = area.convert('RGB')
-    known = ImageChops.subtract(ImageChops.invert(hole), ImageChops.lighter(avoid, dark_mask(area)))
+    skip = avoid if in_shadow else ImageChops.lighter(avoid, dark_mask(area))
+    known = ImageChops.subtract(ImageChops.invert(hole), skip)
     base = diffuse(rgb, known)
     return ImageChops.add(base, field_detail(src, area.size, seed), scale=1, offset=-128)
 
@@ -113,6 +132,32 @@ def cast_shadow(img, shape, where, strength=0.85, offset=(4, 6), blur=7):
     sh = ImageChops.offset(grow(shape, 3), *offset).filter(ImageFilter.GaussianBlur(blur))
     sh = ImageChops.multiply(sh.point(lambda v: int(v * strength)), where)
     return Image.composite(Image.new('RGB', img.size, SHADOW), img, sh)
+
+
+def drop_small_bits(mask, min_area=150):
+    """Remove detached bits smaller than min_area pixels."""
+    w, h = mask.size
+    px = mask.load()
+    seen = bytearray(w * h)
+    out = mask.copy()
+    op = out.load()
+    for y0 in range(h):
+        for x0 in range(w):
+            if seen[y0 * w + x0] or px[x0, y0] < 128:
+                continue
+            comp, stack = [], [(x0, y0)]
+            seen[y0 * w + x0] = 1
+            while stack:
+                x, y = stack.pop()
+                comp.append((x, y))
+                for nx, ny in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                    if 0 <= nx < w and 0 <= ny < h and not seen[ny * w + nx] and px[nx, ny] >= 128:
+                        seen[ny * w + nx] = 1
+                        stack.append((nx, ny))
+            if len(comp) < min_area:
+                for x, y in comp:
+                    op[x, y] = 0
+    return out
 
 
 def relight_flipped(orig, omask, flipped, fmask):
@@ -153,9 +198,15 @@ def w_to_m(src, out):
     w = ImageChops.multiply(letters, shape)
     others = ImageChops.subtract(letters, shape)          # A's foot, border scrollwork
     others_g = grow(others, 4)
-    # the W and its shadow on the field
-    hole = ImageChops.lighter(grow(w, 3), ImageChops.multiply(dark_mask(area), grow(w, 24)))
-    hole = ImageChops.subtract(hole, others_g)
+    # the W, any thin slivers of it, and its shadow on the field (which reaches well
+    # out to the right, but not into the A's own shadow)
+    w_all = ImageChops.lighter(w, ImageChops.multiply(thin_letter_mask(area), shape))
+    hole = ImageChops.lighter(grow(w_all, 3), ImageChops.multiply(shadow_mask(area), grow(w, 48)))
+    # keep the A's own outline and shadow (a wide guard); everything else (the border's
+    # scrollwork, WORLD above) only needs a thin one
+    a_zone = poly_mask(size, A_ZONE, box)
+    hole = ImageChops.subtract(hole, grow(ImageChops.multiply(others, a_zone), 10))
+    hole = ImageChops.subtract(hole, grow(others, 3))
     field = rebuild_field(src, area, hole, others_g)
     # the M: the W's own pixels, flipped (flip about the W's vertical extent, so it
     # keeps the same baseline and cap height)
@@ -163,14 +214,18 @@ def w_to_m(src, out):
     wcrop, wm = area.crop(bb), w.crop(bb)
     mf, mmask = wcrop.transpose(Image.FLIP_TOP_BOTTOM), wm.transpose(Image.FLIP_TOP_BOTTOM)
     mrgb = relight_flipped(wcrop, wm, mf, mmask)
+    mmask = drop_small_bits(mmask)                       # thin bits of the W's feet
+    # stand the M on the same baseline as the other letters: the W's points and its
+    # serifs sit at different heights, so a plain flip leaves it floating
+    dy = bb[3] - (bb[1] + mmask.getbbox()[3])
     m_full = Image.new('L', size, 0)
-    m_full.paste(mmask, bb[:2])
+    m_full.paste(mmask, (bb[0], bb[1] + dy))
     open_field = ImageChops.subtract(hole, m_full)
     field = cast_shadow(field, m_full, hole)
     new = area.convert('RGB')
     new = Image.composite(field, new, hole.filter(ImageFilter.GaussianBlur(1.5)))
     letter = Image.new('RGB', size)
-    letter.paste(mrgb, bb[:2])
+    letter.paste(mrgb, (bb[0], bb[1] + dy))
     new = Image.composite(letter, new, m_full.filter(ImageFilter.GaussianBlur(0.7)))
     # the A's foot and the scrollwork back on top, untouched
     new = Image.composite(area.convert('RGB'), new, grow(others, 1))
@@ -188,11 +243,13 @@ def r_to_p(src, out):
     leg = ImageChops.multiply(letters, leg_zone)
     keep = ImageChops.subtract(letters, leg_zone)       # stem, bowl, and the C beside it
     keep_g = grow(keep, 3)
-    hole = ImageChops.lighter(grow(leg, 3), ImageChops.multiply(dark_mask(area), grow(leg, 20)))
-    hole = ImageChops.subtract(ImageChops.multiply(hole, grow(leg_zone, 8)), keep_g)
-    field = rebuild_field(src, area, hole, keep_g, seed=2)
+    leg = ImageChops.lighter(leg, ImageChops.multiply(thin_letter_mask(area), leg_zone))
+    hole = ImageChops.lighter(grow(leg, 3), ImageChops.multiply(shadow_mask(area), grow(leg, 20)))
+    hole = ImageChops.subtract(hole, keep_g)
+    field = rebuild_field(src, area, hole, keep_g, seed=2, in_shadow=True)
     field = cast_shadow(field, keep, hole)               # the P's own shadow into the gap
-    new = Image.composite(field, area.convert('RGB'), hole.filter(ImageFilter.GaussianBlur(1.5)))
+    soft = ImageChops.subtract(hole.filter(ImageFilter.GaussianBlur(4)), keep_g)
+    new = Image.composite(field, area.convert('RGB'), ImageChops.lighter(soft, ImageChops.multiply(hole, grow(leg, 3))))
     new = Image.composite(area.convert('RGB'), new, keep)
     res = new.convert('RGBA')
     res.putalpha(area.getchannel('A'))
