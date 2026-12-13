@@ -141,25 +141,34 @@ function hash_goto(){
 }
 
 
-function nav_init(){
+function sidebar_init(){
 	var each = function(sel, fn){ Array.prototype.forEach.call(document.querySelectorAll(sel), fn); };
 
-	each("ul#nav > li > ul", function(ul){ ul.parentNode.classList.add("tophassub"); });
-	each("ul#nav ul ul", function(ul){ ul.parentNode.classList.add("subhassub"); });
-
-	// mark the links of every <li> above the current one as current
-	each("li a.current", function(a){
-		for (var n = a.parentNode; n; n = n.parentNode){
-			if (n.tagName != 'LI') continue;
-			for (var c = n.firstElementChild; c; c = c.nextElementSibling){
-				if (c.tagName == 'A') c.classList.add("current");
-			}
-		}
+	document.getElementById('filter').addEventListener('input', function(){
+		var q = this.value.trim().toLowerCase();
+		each('#list section', function(sec){
+			var any = false;
+			Array.prototype.forEach.call(sec.querySelectorAll('a'), function(a){
+				var hit = !q || a.getAttribute('data-search').indexOf(q) !== -1;
+				a.style.display = hit ? '' : 'none';
+				any = any || hit;
+			});
+			sec.style.display = any ? '' : 'none';
+		});
 	});
+
+	document.getElementById('toggle').addEventListener('click', function(){
+		var open = document.body.classList.toggle('open');
+		this.setAttribute('aria-expanded', open);
+	});
+
+	// every map is its own page: bring the current one into view in the list
+	var active = document.querySelector('#list a.active');
+	if (active) active.scrollIntoView({ block: 'center' });
 }
 
 
 document.addEventListener('DOMContentLoaded', function(){
-	nav_init();
+	sidebar_init();
 	initialize();
 });

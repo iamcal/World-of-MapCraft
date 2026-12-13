@@ -1,0 +1,206 @@
+/* The retail viewer's layout: the same chrome as the Forever viewer (www/forever/style.css).
+   style.css is the old top-nav style, still used by areas.php and pano.php. */
+
+:root {
+	--bg: #0d0f12;
+	--panel: #15181d;
+	--line: #262a31;
+	--text: #e6e1d6;
+	--muted: #8d8a83;
+	--gold: #d9b45a;
+	--header: 56px;
+	--sidebar: 280px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+	margin: 0;
+	height: 100%;
+	background: var(--bg);
+	color: var(--text);
+	font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+a { color: var(--gold); }
+
+header {
+	position: fixed;
+	inset: 0 0 auto 0;
+	height: var(--header);
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 0 14px;
+	background: var(--panel);
+	border-bottom: 1px solid var(--line);
+	z-index: 1001;
+}
+
+h1 {
+	margin: 0;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	font: 600 20px/1 Georgia, "Times New Roman", serif;
+	white-space: nowrap;
+}
+h1 a { display: block; line-height: 0; }
+h1 img {
+	height: 46px;                  /* the 600px logo, sharp on high-DPI screens */
+	width: auto;
+	filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
+}
+h1 a.edition {
+	line-height: 1;
+	color: var(--gold);
+	font-style: italic;
+	text-decoration: none;
+	text-shadow: 0 1px 0 #000;
+}
+@media (max-width: 700px) {
+	h1 img { height: 36px; }
+	h1 a.edition { font-size: 16px; }
+}
+
+#current {
+	margin-left: auto;
+	color: var(--muted);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+#current b { color: var(--text); font-weight: 600; }
+
+#toggle {
+	display: none;
+	background: none;
+	border: 1px solid var(--line);
+	color: var(--text);
+	font-size: 18px;
+	width: 34px;
+	height: 34px;
+	border-radius: 6px;
+	cursor: pointer;
+}
+
+#sidebar {
+	position: fixed;
+	top: var(--header);
+	bottom: 0;
+	left: 0;
+	width: var(--sidebar);
+	display: flex;
+	flex-direction: column;
+	background: var(--panel);
+	border-right: 1px solid var(--line);
+	z-index: 1000;
+}
+
+#filter {
+	margin: 12px;
+	padding: 8px 10px;
+	background: var(--bg);
+	border: 1px solid var(--line);
+	border-radius: 6px;
+	color: var(--text);
+	font: inherit;
+}
+#filter:focus { outline: 2px solid var(--gold); outline-offset: -1px; }
+
+#list {
+	flex: 1;
+	overflow-y: auto;
+	padding: 0 6px 48px;           /* room after the last map */
+}
+
+#list h2 {
+	position: sticky;              /* stays at the top while its section scrolls under it */
+	top: 0;
+	z-index: 1;
+	margin: 0 -6px;                /* span the list's full width, so links scroll out of sight */
+	padding: 14px 14px 4px;
+	background: var(--panel);
+	font-size: 11px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	color: var(--muted);
+}
+
+#list a {
+	display: flex;
+	justify-content: space-between;
+	gap: 8px;
+	margin-left: 12px;             /* indented under the section headings */
+	padding: 5px 8px;
+	border-radius: 5px;
+	color: var(--text);
+	text-decoration: none;
+}
+#list a:hover { background: #1f232a; }
+#list a.active { background: #2a2618; color: var(--gold); }
+#list a small { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+#list .new {
+	font-style: normal;
+	font-size: 10px;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: var(--gold);
+	border: 1px solid #5a4a22;
+	border-radius: 3px;
+	padding: 0 3px;
+	margin-left: 4px;
+	vertical-align: 1px;
+}
+#list a.active small { color: var(--gold); opacity: 0.7; }
+
+.credit {                         /* floats over the map, bottom right */
+	position: fixed;
+	right: 0;
+	bottom: 0;
+	z-index: 500;
+	margin: 0;
+	padding: 3px 8px;
+	border-top-left-radius: 4px;
+	background: rgba(10, 11, 14, 0.7);
+	font-size: 11px;
+	color: var(--muted);
+}
+.credit a { color: var(--gold); }
+
+#map {
+	position: fixed;
+	top: var(--header);
+	bottom: 0;
+	left: var(--sidebar);
+	right: 0;
+	background: #050608;
+}
+
+.leaflet-container { background: #050608; font: inherit; }
+.leaflet-bar a {
+	background: var(--panel);
+	color: var(--text);
+	border-bottom-color: var(--line);
+}
+.leaflet-bar a:hover { background: #1f232a; color: var(--gold); }
+.leaflet-bar a.leaflet-disabled { background: var(--panel); color: #4a4d53; }
+.leaflet-control-attribution { display: none; }
+
+@media (max-width: 760px) {
+	#toggle { display: block; }
+	#sidebar {
+		transform: translateX(-100%);
+		transition: transform 0.2s;
+		width: min(var(--sidebar), 85vw);
+	}
+	body.open #sidebar { transform: none; }
+	#map { left: 0; }
+	#current { font-size: 13px; }
+}
+
+/* Leaflet 1.9 blends tiles with plus-lighter, which adds the colours wherever tiles
+   overlap and draws bright lines along tile edges at fractional scales. Blend normally;
+   the viewer draws tiles 1px oversize instead, so neighbours overlap and no gap shows. */
+.leaflet-container .leaflet-tile-pane img.leaflet-tile { mix-blend-mode: normal; }

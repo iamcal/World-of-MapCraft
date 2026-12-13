@@ -67,8 +67,9 @@ some different ones!
  * This will take a long time for big maps
 
 * You should now be able to view your slippy maps!
- * Modify <code>www/index.php</code> to point to the tiles
- * Also add the zoom levels & dimensions here
+ * Modify <code>www/retail/index.php</code> to point to the tiles
+ * Also add the zoom levels & dimensions here, and the map to <code>$sections</code>
+   (the sidebar's list)
 
 * If you want to put the tiles on S3, use <code>build/6_sync.php</code>
 

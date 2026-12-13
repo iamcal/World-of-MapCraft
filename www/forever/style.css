@@ -178,6 +178,7 @@ h1 img.edition {
 	border-bottom-color: var(--line);
 }
 .leaflet-bar a:hover { background: #1f232a; color: var(--gold); }
+.leaflet-bar a.leaflet-disabled { background: var(--panel); color: #4a4d53; }
 .leaflet-control-attribution { display: none; }
 
 @media (max-width: 760px) {

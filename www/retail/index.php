@@ -1,22 +1,3 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml">
-<head>
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-
-<title>World of MapCraft</title>
-<link rel="stylesheet" type="text/css" media="all" href="/retail/style.css?v=3" />
-<link rel="stylesheet" type="text/css" href="/retail/lib/leaflet/leaflet.css" />
-<script type="text/javascript" src="/retail/lib/leaflet/leaflet.js"></script>
-<script type="text/javascript" src="/retail/map.js?v=3"></script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-25SXS0KSWM"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-25SXS0KSWM');
-</script>
-<script type="text/javascript">
 <?php
 $base = 'http://doats.net/tiles/built';
 $base = 'http://doats.net/tiles/crushed';
@@ -179,8 +160,172 @@ $base_mop = 'https://cdn.iamcal.com/mapcraft/mopv1';
 
 	if (!isset($hash[$map])) $map = '_';
 	$data = $hash[$map];
-?>
 
+	# the sidebar: sections of [slug, name, tag]
+	$sections = array(
+		'World' => array(
+			array('_', 'Azeroth'),
+			array('outland', 'Outland'),
+			array('vashjir', "Vash'jir"),
+			array('deepholm', 'Deepholm'),
+		),
+		'Cities &amp; More' => array(
+			array('undercity', 'Undercity'),
+			array('ironforge', 'Ironforge'),
+			array('exodar', 'The Exodar'),
+			array('subway', 'SW / IF Subway'),
+			array('caverns-of-time', 'Caverns of Time'),
+			array('dalaran', 'Dalaran'),
+			array('darkmoon-faire', 'Darkmoon Faire Isle'),
+			array('firelands-dailies', 'Firelands Dailies'),
+		),
+		'Battlegrounds' => array(
+			array('warsong-gulch', 'Warsong Gulch', 'Classic'),
+			array('arathi-basin', 'Arathi Basin', 'Classic'),
+			array('alterac-valley', 'Alterac Valley', 'Classic'),
+			array('eye-of-the-storm', 'Eye of the Storm', 'TBC'),
+			array('strand-of-the-ancients', 'Strand of the Ancients', 'Wrath'),
+			array('isle-of-conquest', 'Isle of Conquest', 'Wrath'),
+			array('battle-for-gilneas', 'Battle for Gilneas', 'Cata'),
+			array('twin-peaks', 'Twin Peaks', 'Cata'),
+		),
+		'Classic Dungeons' => array(
+			array('ragefire-chasm', 'Ragefire Chasm'),
+			array('deadmines', 'Deadmines'),
+			array('wailing-caverns', 'Wailing Caverns'),
+			array('shadowfang-keep', 'Shadowfang Keep'),
+			array('blackfathom-deeps', 'Blackfathom Deeps'),
+			array('stockade', 'The Stockade'),
+			array('gnomeregan', 'Gnomeregan'),
+			array('scarlet-monastery', 'Scarlet Monastery'),
+			array('razorfen-kraul', 'Razorfen Kraul'),
+			array('maraudon', 'Maraudon'),
+			array('uldaman', 'Uldaman'),
+			array('dire-maul', 'Dire Maul'),
+			array('scholomance', 'Scholomance'),
+			array('razorfen-downs', 'Razorfen Downs'),
+			array('stratholme', 'Stratholme'),
+			array('zul-farrak', "Zul'Farrak"),
+			array('blackrock-depths', 'Blackrock Depths'),
+			array('sunken-temple', "Temple of Atal'Hakkar"),
+			array('lower-blackrock-spire', 'Lower Blackrock Spire'),
+			array('upper-blackrock-spire', 'Upper Blackrock Spire'),
+		),
+		'Burning Crusade Dungeons' => array(
+			array('hellfire-ramparts', 'Hellfire Ramparts'),
+			array('blood-furnace', 'The Blood Furnace'),
+			array('shattered-halls', 'Shattered Halls'),
+			array('slave-pens', 'Slave Pens'),
+			array('underbog', 'The Underbog'),
+			array('steamvault', 'The Steamvault'),
+			array('mana-tombs', 'Mana-Tombs'),
+			array('auchenai-crypts', 'Auchenai Crypts'),
+			array('sethekk-halls', 'Sethekk Halls'),
+			array('shadow-labyrinth', 'Shadow Labyrinth'),
+			array('durnholde-keep', 'Durnholde Keep'),
+			array('black-morass', 'Black Morass'),
+			array('mechanar', 'The Mechanar'),
+			array('botanica', 'The Botanica'),
+			array('arcatraz', 'The Arcatraz'),
+			array('magisters-terrace', "Magisters' Terrace"),
+		),
+		'Wrath Dungeons' => array(
+			array('utgarde-keep', 'Utgarde Keep'),
+			array('nexus', 'The Nexus'),
+			array('old-kingdom', "Ahn'kahet: The Old Kingdom"),
+			array('azjol-nerub', 'Azjol-Nerub'),
+			array('drak-tharon-keep', "Drak'Tharon Keep"),
+			array('violet-hold', 'The Violet Hold'),
+			array('gundrak', 'Gundrak'),
+			array('halls-of-stone', 'Halls of Stone'),
+			array('halls-of-lightning', 'Halls of Lightning'),
+			array('oculus', 'The Oculus'),
+			array('culling-of-stratholme', 'Culling of Stratholme'),
+			array('utgarde-pinnacle', 'Utgarde Pinnacle'),
+			array('trial-of-the-champion', 'Trial of the Champion'),
+			array('forge-of-souls', 'Forge of Souls'),
+			array('pit-of-saron', 'Pit of Saron'),
+			array('halls-of-reflection', 'Halls of Reflection'),
+		),
+		'Cataclysm Dungeons' => array(
+			array('throne-of-the-tides', 'Throne of the Tides'),
+			array('blackrock-caverns', 'Blackrock Caverns'),
+			array('stonecore', 'The Stonecore'),
+			array('vortex-pinnacle', 'Vortex Pinnacle'),
+			array('lost-city', "Lost City of the Tol'vir"),
+			array('halls-of-origination', 'Halls of Origination'),
+			array('grim-batol', 'Grim Batol'),
+			array('zul-aman', "Zul'Aman"),
+			array('zul-gurub', "Zul'Gurub"),
+			array('end-time', 'End Time'),
+			array('well-of-eternity', 'Well of Eternity'),
+			array('hour-of-twilight', 'Hour of Twilight'),
+		),
+		'Classic Raids' => array(
+			array('molten-core', 'Molten Core'),
+			array('blackwing-lair', 'Blackwing Lair'),
+			array('aq-ruins', "Ruins of Ahn'Qiraj"),
+			array('aq-temple', "Temple of Ahn'Qiraj"),
+		),
+		'Burning Crusade Raids' => array(
+			array('karazhan', 'Karazhan'),
+			array('gruul', "Gruul's Lair"),
+			array('magtheridon', "Magtheridon's Lair"),
+			array('serpentshrine-cavern', 'Serpentshrine Cavern'),
+			array('the-eye', 'The Eye'),
+			array('mount-hyjal', 'Battle for Mount Hyjal'),
+			array('black-temple', 'Black Temple'),
+			array('sunwell', 'Sunwell Plateau'),
+		),
+		'Wrath Raids' => array(
+			array('naxxramas', 'Naxxramas'),
+			array('obsidian-sanctum', 'Obsidian Sanctum'),
+			array('vault-of-archavon', 'Vault of Archavon'),
+			array('eye-of-eternity', 'The Eye of Eternity'),
+			array('ulduar', 'Ulduar'),
+			array('trial-of-the-crusader', 'Trial of the Crusader'),
+			array('onyxia', "Onyxia's Lair"),
+			array('ruby-sanctum', 'Ruby Sanctum'),
+			array('icecrown-citadel', 'Icecrown Citadel'),
+		),
+		'Cataclysm Raids' => array(
+			array('baradin-hold', 'Baradin Hold'),
+			array('bastion-of-twilight', 'Bastion of Twilight'),
+			array('throne-of-four-winds', 'Throne of the Four Winds'),
+			array('blackwing-descent', 'Blackwing Descent'),
+			array('firelands', 'Firelands'),
+			array('dragon-soul', 'Dragon Soul'),
+		),
+	);
+
+	$current_name = '';
+	foreach ($sections as $entries){
+		foreach ($entries as $e){
+			if ($e[0] == $map) $current_name = $e[1];
+		}
+	}
+
+	function h($s){ return htmlspecialchars($s, ENT_QUOTES); }
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><?=$current_name ? h($current_name).' - ' : ''?>World of MapCraft</title>
+<link rel="stylesheet" href="/retail/lib/leaflet/leaflet.css">
+<link rel="stylesheet" href="/retail/viewer.css?v=2">
+<script src="/retail/lib/leaflet/leaflet.js"></script>
+<script src="/retail/map.js?v=4"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-25SXS0KSWM"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-25SXS0KSWM');
+</script>
+<script>
 var tiles_config = {
 	stem		: '<?=$data[0]?>',
 	center		: [<?=$data[2]?>, <?=$data[1]?>],
@@ -189,250 +334,31 @@ var tiles_config = {
 };
 
 </script>
-<style>
-body { padding: 0; margin: 0 }
-</style>
 </head>
 <body>
-
-<div id="map" style="position: absolute; top: 35px; left: 0px; right: 0px; bottom: 0px; z-index: 0"></div>
-
-<div class="topnav">
-<div class="source"><a href="https://github.com/iamcal/World-of-MapCraft">Source code</a></div>
-
-<a href="/retail/"><img src="/retail/img/mapcraft.gif" width="70" height="35" /></a>
-
-<?php
-	function nav_link($k, $v){
-		global $map;
-		$v = str_replace(array_keys($GLOBALS['logo_map']), $GLOBALS['logo_map'], $v);
-		$url = $k == '_' ? '/retail/' : "/retail/$k/";
-		if ($k == $map){
-			return "<a href=\"$url\" class=\"current\">$v</a>";
-		}else{
-			return "<a href=\"$url\">$v</a>";
-		}
-	}
-	function dead_link($v){
-		$v = str_replace(array_keys($GLOBALS['logo_map']), $GLOBALS['logo_map'], $v);
-		return "<a href=\"#\" onclick=\"return false;\" class=\"pending\">$v</a>";
-	}
-
-	$logo_map = array(
-	#	'{BC}'		=> '<img src="/retail/img/bc.gif" width="30" height="14" style="float: none" />',
-	#	'{Wrath}'	=> '<img src="/retail/img/wrath.png" width="36" height="19" style="float: none" />',
-	#	'{Cata}'	=> '<img src="/retail/img/cata.png" width="39" height="15" style="float: none" />',
-	#	'{MoP}'		=> '<img src="/retail/img/mop.png" width="46" height="14" style="float: none" />',
-		'{BC}'		=> '',
-		'{Wrath}'	=> '',
-		'{Cata}'	=> '',
-		'{MoP}'		=> '',
-	);
+<header>
+	<button id="toggle" aria-label="Show map list" aria-expanded="false">&#9776;</button>
+	<h1><a href="/"><img src="/retail/img/logo.webp?v=1" alt="World of MapCraft" width="600" height="236"></a> <a class="edition" href="/retail/">Retail</a></h1>
+	<div id="current"><?php if ($current_name){ ?><b><?=h($current_name)?></b><?php } ?></div>
+</header>
+<nav id="sidebar">
+	<input id="filter" type="search" placeholder="Find a map&hellip;" autocomplete="off">
+	<div id="list">
+<?php foreach ($sections as $title => $entries){ ?>
+		<section>
+			<h2><?=$title?></h2>
+<?php foreach ($entries as $e){
+	$url = $e[0] == '_' ? '/retail/' : "/retail/{$e[0]}/";
+	$cls = $e[0] == $map ? ' class="active"' : '';
+	$tag = isset($e[2]) ? '<small>'.h($e[2]).'</small>' : '';
 ?>
-<ul id="nav" xclass="topnav">
-	<li><?=nav_link('_', 'Azeroth')?></li>
-	<li><?=nav_link('outland', 'Outland')?></li>
-	<li><?=nav_link('vashjir', 'Vash\'jir')?></li>
-	<li><?=nav_link('deepholm', 'Deepholm')?></li>
-	<li><a href="#" onclick="return false;">PvP</a>
-		<ul>
-			<li><a href="#" onclick="return false;">Battlegrounds</a>
-				<ul>
-					<li><?=nav_link('warsong-gulch', 'Warsong Gulch')?></li>
-					<li><?=nav_link('arathi-basin', 'Arathi Basin')?></li>
-					<li><?=nav_link('alterac-valley', 'Alterac Valley')?></li>
-					<li><?=nav_link('eye-of-the-storm', 'Eye of the Storm {BC}')?></li>
-					<li><?=nav_link('strand-of-the-ancients', 'Strand of the Ancients {Wrath}')?></li>
-					<li><?=nav_link('isle-of-conquest', 'Isle of Conquest {Wrath}')?></li>
-					<li><?=nav_link('battle-for-gilneas', 'Battle for Gilneas {Cata}')?></li>
-					<li><?=nav_link('twin-peaks', 'Twin Peaks {Cata}')?></li>
-					<li><?=dead_link("Silver Shard Mine {MoP}")?></li>
-					<li><?=dead_link("Temple of Kotmogu {MoP}")?></li>
-					<li><?=dead_link("Unnamed CTF {MoP}")?></li>
-				</ul>
-			</li>
-			<li><a href="#" onclick="return false;">Arenas</a>
-				<ul>
-					<li><?=dead_link("The Ring of Valor {BC}")?></li>
-					<li><?=dead_link("The Ruins of Lordaeron {BC}")?></li>
-					<li><?=dead_link("The Ring of Trials {BC}")?></li>
-					<li><?=dead_link("The Circle of Blood {BC}")?></li>
-					<li><?=dead_link("The Dalaran Arena {Wrath}")?></li>
-					<li><?=dead_link("Tol'vir Proving Grounds {MoP}")?></li>
-				</ul>
-			</li>
-		</ul>
-	</li>
-	<li><a href="#" onclick="return false;">Dungeons</a>
-		<ul>
-			<li><a href="#" onclick="return false;">Classic</a>
-				<ul>
-					<li><?=nav_link('ragefire-chasm', "Ragefire Chasm")?></li>
-					<li><?=nav_link('deadmines', "Deadmines")?></li>
-					<li><?=nav_link('wailing-caverns', "Wailing Caverns")?></li>
-					<li><?=nav_link('shadowfang-keep', "Shadowfang Keep")?></li>
-					<li><?=nav_link('blackfathom-deeps', "Blackfathom Deeps")?></li>
-					<li><?=nav_link('stockade', "The Stockade")?></li>
-					<li><?=nav_link('gnomeregan', "Gnomeregan")?></li>
-					<li><?=nav_link('scarlet-monastery', "Scarlet Monastery")?></li>
-					<li><?=nav_link('razorfen-kraul', "Razorfen Kraul")?></li>
-					<li><?=nav_link('maraudon', "Maraudon")?></li>
-					<li><?=nav_link('uldaman', "Uldaman")?></li>
-					<li><?=nav_link('dire-maul', "Dire Maul")?></li>
-					<li><?=nav_link('scholomance', "Scholomance")?></li>
-					<li><?=nav_link('razorfen-downs', "Razorfen Downs")?></li>
-					<li><?=nav_link('stratholme', "Stratholme")?></li>
-					<li><?=nav_link('zul-farrak', "Zul'Farrak")?></li>
-					<li><?=nav_link('blackrock-depths', "Blackrock Depths")?></li>
-					<li><?=nav_link('sunken-temple', "Temple of Atal'Hakkar")?></li>
-					<li><?=nav_link('lower-blackrock-spire', "Lower Blackrock Spire")?></li>
-					<li><?=nav_link('upper-blackrock-spire', "Upper Blackrock Spire")?></li>
-				</ul>
-			</li>
-			<li><a href="#" onclick="return false;">The Burning Crusade</a>
-				<ul>
-					<li><?=nav_link('hellfire-ramparts', "Hellfire Ramparts")?></li>
-					<li><?=nav_link('blood-furnace', "The Blood Furnace")?></li>
-					<li><?=nav_link('shattered-halls', "Shattered Halls")?></li>
-					<li><?=nav_link('slave-pens', "Slave Pens")?></li>
-					<li><?=nav_link('underbog', "The Underbog")?></li>
-					<li><?=nav_link('steamvault', "The Steamvault")?></li>
-					<li><?=nav_link('mana-tombs', "Mana-Tombs")?></li>
-					<li><?=nav_link('auchenai-crypts', "Auchenai Crypts")?></li>
-					<li><?=nav_link('sethekk-halls', "Sethekk Halls")?></li>
-					<li><?=nav_link('shadow-labyrinth', "Shadow Labyrinth")?></li>
-					<li><?=nav_link('durnholde-keep', "Durnholde Keep")?></li>
-					<li><?=nav_link('black-morass', "Black Morass")?></li>
-					<li><?=nav_link('mechanar', "The Mechanar")?></li>
-					<li><?=nav_link('botanica', "The Botanica")?></li>
-					<li><?=nav_link('arcatraz', "The Arcatraz")?></li>
-					<li><?=nav_link('magisters-terrace', "Magisters' Terrace")?></li>
-				</ul>
-			</li>
-			<li><a href="#" onclick="return false;">Wrath of the Lich King</a>
-				<ul>
-					<li><?=nav_link('utgarde-keep', "Utgarde Keep")?></li>
-					<li><?=nav_link('nexus', "The Nexus")?></li>
-					<li><?=nav_link('old-kingdom', "Ahn'kahet: The Old Kingdom")?></li>
-					<li><?=nav_link('azjol-nerub', "Azjol-Nerub")?></li>
-					<li><?=nav_link('drak-tharon-keep', "Drak'Tharon Keep")?></li>
-					<li><?=nav_link('violet-hold', "The Violet Hold")?></li>
-					<li><?=nav_link('gundrak', "Gundrak")?></li>
-					<li><?=nav_link('halls-of-stone', "Halls of Stone")?></li>
-					<li><?=nav_link('halls-of-lightning', "Halls of Lightning")?></li>
-					<li><?=nav_link('oculus', "The Oculus")?></li>
-					<li><?=nav_link('culling-of-stratholme', "Culling of Stratholme")?></li>
-					<li><?=nav_link('utgarde-pinnacle', "Utgarde Pinnacle")?></li>
-					<li><?=nav_link('trial-of-the-champion', "Trial of the Champion")?></li>
-					<li><?=nav_link('forge-of-souls', "Forge of Souls")?></li>
-					<li><?=nav_link('pit-of-saron', "Pit of Saron")?></li>
-					<li><?=nav_link('halls-of-reflection', "Halls of Reflection")?></li>
-				</ul>
-			</li>
-			<li><a href="#" onclick="return false;">Cataclysm</a>
-				<ul>
-					<li><?=nav_link('throne-of-the-tides', "Throne of the Tides")?></li>
-					<li><?=nav_link('blackrock-caverns', "Blackrock Caverns")?></li>
-					<li><?=nav_link('stonecore', "The Stonecore")?></li>
-					<li><?=nav_link('vortex-pinnacle', "Vortex Pinnacle")?></li>
-					<li><?=nav_link('lost-city', "Lost City of the Tol'vir")?></li>
-					<li><?=nav_link('halls-of-origination', "Halls of Origination")?></li>
-					<li><?=nav_link('grim-batol', "Grim Batol")?></li>
-					<li><?=nav_link('zul-aman', "Zul'Aman")?></li>
-					<li><?=nav_link('zul-gurub', "Zul'Gurub")?></li>
-					<li><?=nav_link('end-time', "End Time")?></li>
-					<li><?=nav_link('well-of-eternity', "Well of Eternity")?></li>
-					<li><?=nav_link('hour-of-twilight', "Hour of Twilight")?></li>
-				</ul>
-			</li>
-			<li><a href="#" onclick="return false;">Mists of Pandaria</a>
-				<ul>
-					<li><?=dead_link("Temple of the Jade Serpent")?></li>
-					<li><?=dead_link("Stormstout Brewery")?></li>
-					<li><?=dead_link("Shado-pan Monastery")?></li>
-					<li><?=dead_link("Gate of the Setting Sun")?></li>
-					<li><?=dead_link("Mogu'Shan Palace")?></li>
-					<li><?=dead_link("The Perfect Storm")?></li>
-					<li><?=dead_link("Crypt of Forgotten Kings")?></li>
-					<li><?=dead_link("Temple of the Red Crane")?></li>
-					<li><?=dead_link("Temple of the White Tiger")?></li>
-					<li><?=dead_link("Scholomance (90)")?></li>
-					<li><?=dead_link("Scarlet Cathedral")?></li>
-					<li><?=dead_link("Scarlet Halls")?></li>
-				</ul>
-			</li>
-		</ul>
-	</li>
-	<li><a href="#" onclick="return false;">Raids</a>
-		<ul>
-			<li><a href="#" onclick="return false;">Classic</a>
-				<ul>
-					<li><?=nav_link('molten-core', "Molten Core")?></li>
-					<li><?=nav_link('blackwing-lair', "Blackwing Lair")?></li>
-					<li><?=nav_link('aq-ruins', "Ruins of Ahn'Qiraj")?></li>
-					<li><?=nav_link('aq-temple', "Temple of Ahn'Qiraj")?></li>
-				</ul>
-			</li>
-			<li><a href="#" onclick="return false;">The Burning Crusade</a>
-				<ul>
-					<li><?=nav_link('karazhan', "Karazhan")?></li>
-					<li><?=nav_link('gruul', "Gruul's Lair")?></li>
-					<li><?=nav_link('magtheridon', "Magtheridon's Lair")?></li>
-					<li><?=nav_link('serpentshrine-cavern', "Serpentshrine Cavern")?></li>
-					<li><?=nav_link('the-eye', "The Eye")?></li>
-					<li><?=nav_link('mount-hyjal', "Battle for Mount Hyjal")?></li>
-					<li><?=nav_link('black-temple', "Black Temple")?></li>
-					<li><?=nav_link('sunwell', "Sunwell Plateau")?></li>
-				</ul>
-			</li>
-			<li><a href="#" onclick="return false;">Wrath of the Lich King</a>
-				<ul>
-					<li><?=nav_link('naxxramas', "Naxxramas")?></li>
-					<li><?=nav_link('obsidian-sanctum', "Obsidian Sanctum")?></li>
-					<li><?=nav_link('vault-of-archavon', "Vault of Archavon")?></li>
-					<li><?=nav_link('eye-of-eternity', "The Eye of Eternity")?></li>
-					<li><?=nav_link('ulduar', "Ulduar")?></li>
-					<li><?=nav_link('trial-of-the-crusader', "Trial of the Crusader")?></li>
-					<li><?=nav_link('onyxia', "Onyxia's Lair")?></li>
-					<li><?=nav_link('ruby-sanctum', "Ruby Sanctum")?></li>
-					<li><?=nav_link('icecrown-citadel', "Icecrown Citadel")?></li>
-				</ul>
-			</li>
-			<li><a href="#" onclick="return false;">Cataclysm</a>
-				<ul>
-					<li><?=nav_link('baradin-hold', "Baradin Hold")?></li>
-					<li><?=nav_link('bastion-of-twilight', "Bastion of Twilight")?></li>
-					<li><?=nav_link('throne-of-four-winds', "Throne of the Four Winds")?></li>
-					<li><?=nav_link('blackwing-descent', "Blackwing Descent")?></li>
-					<li><?=nav_link('firelands', "Firelands")?></li>
-					<li><?=nav_link('dragon-soul', "Dragon Soul")?></li>
-				</ul>
-			</li>
-			<li><a href="#" onclick="return false;">Mists of Pandaria</a>
-				<ul>
-					<li><?=dead_link("Mogu'shan Vaults")?></li>
-					<li><?=dead_link("Heart of Fear")?></li>
-					<li><?=dead_link("Terrace of Endless Spring")?></li>
-				</ul>
-			</li>
-		</ul>
-	</li>
-	<li><a href="#" onclick="return false;">Misc</a>
-		<ul class="subnav">
-			<li><?=nav_link('undercity', 'Undercity')?></li>
-			<li><?=nav_link('ironforge', 'Ironforge')?></li>
-			<li><?=nav_link('exodar', 'The Exodar')?></li>
-			<li><?=nav_link('subway', 'SW / IF Subway')?></li>
-			<li><?=nav_link('caverns-of-time', 'Caverns of Time')?></li>
-			<li><?=nav_link('dalaran', 'Dalaran')?></li>
-			<li><?=nav_link('darkmoon-faire', 'Darkmoon Faire Isle')?></li>
-			<li><?=nav_link('firelands-dailies', 'Firelands Dailies')?></li>
-			<li><?=dead_link("The Wandering Isle")?></li>
-		</ul>
-	</li>
-</ul>
-
-</div>
-
+			<a href="<?=$url?>"<?=$cls?> data-search="<?=h(strtolower($e[1]))?>"><span><?=h($e[1])?></span><?=$tag?></a>
+<?php } ?>
+		</section>
+<?php } ?>
+	</div>
+</nav>
+<main id="map"></main>
+<p class="credit">Textures &copy; Blizzard Entertainment. <a href="https://github.com/iamcal/World-of-MapCraft">Source</a></p>
 </body>
 </html>
