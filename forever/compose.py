@@ -256,7 +256,73 @@ def side_by_side(images, gap=120):
     return out
 
 
+def render_wmo(c, name, yaw, angle_expr='yaw-90'):
+    """One WMO on its own, turned as it would be when placed at this yaw, trimmed."""
+    flat, origin, _info = wmo.build(c, name, raw=True)
+    r = int(math.hypot(*flat.size)) + 4
+    canvas = Image.new('RGBA', (2 * r, 2 * r), (0, 0, 0, 0))
+    place(canvas, flat, origin, r, r, eval(angle_expr, {'yaw': yaw}))   # noqa: S307
+    return canvas.crop(canvas.getbbox())
+
+
+def add_wmos(c, im, adds):
+    """'add': WMOs the map doesn't place, drawn in anyway: [{"wmo": name, "yaw": deg,
+    "at": [x, y]}], at = the WMO's top-left relative to the top-left of the composed
+    map's content (as a render of the map without it shows), and may be negative; the
+    image grows to fit."""
+    bx, by = (im.getbbox() or (0, 0))[:2]
+    for a in adds:
+        piece = render_wmo(c, a['wmo'], a.get('yaw', 0))
+        x, y = a['at'][0] + bx, a['at'][1] + by
+        x0, y0 = min(0, x), min(0, y)
+        x1, y1 = max(im.width, x + piece.width), max(im.height, y + piece.height)
+        out = Image.new('RGBA', (x1 - x0, y1 - y0), (0, 0, 0, 0))
+        out.alpha_composite(im, (-x0, -y0))
+        out.alpha_composite(piece, (x - x0, y - y0))
+        im = out
+    return im
+
+
+def add_insets(c, m, names, im, insets, default_margin):
+    """'inset': other views of the map shrunk into a box, beneath what's there:
+    [{"opts": {compose options}, "crop": [x0, y0, x1, y1], "box": [x0, y0, x1, y1]}].
+    opts are composed uncropped (so crop is in that view's full frame); the result is
+    scaled to fit box (aspect kept, centred), box in the same coordinates as add's at."""
+    bx, by = (im.getbbox() or (0, 0))[:2]
+    for ins in insets:
+        view = compose_core(c, m, names, {**ins.get('opts', {}), 'uncropped': True}, default_margin)
+        if 'crop' in ins:
+            view = view.crop(tuple(ins['crop']))
+        x0, y0, x1, y1 = ins['box']
+        k = min((x1 - x0) / view.width, (y1 - y0) / view.height)
+        view = view.resize((max(1, round(view.width * k)), max(1, round(view.height * k))), Image.LANCZOS)
+        under = Image.new('RGBA', im.size, (0, 0, 0, 0))
+        under.alpha_composite(view, (bx + x0 + ((x1 - x0) - view.width) // 2,
+                                     by + y0 + ((y1 - y0) - view.height) // 2))
+        under.alpha_composite(im)
+        im = under
+    return im
+
+
 def compose_opts(c, m, names, opts, default_margin=80):
+    """Compose a map from its config options (see compose_core), then draw in any
+    'inset' views (see add_insets) and 'add' WMOs (see add_wmos), and trim."""
+    adds, insets = opts.get('add'), opts.get('inset')
+    if not adds and not insets:
+        return compose_core(c, m, names, opts, default_margin)
+    im = compose_core(c, m, names, {k: v for k, v in opts.items() if k not in ('add', 'inset')}
+                      | {'uncropped': True}, default_margin)
+    if insets:
+        im = add_insets(c, m, names, im, insets, default_margin)
+    if adds:
+        im = add_wmos(c, im, adds)
+    if opts.get('uncropped'):
+        return im
+    box = im.getbbox()
+    return im.crop(box) if box else im
+
+
+def compose_core(c, m, names, opts, default_margin=80):
     """Compose a map from its config 'compose' options. 'parts' is a list of option
     sets, each composed on its own and laid side by side (floors of a dungeon, or a
     city and the sewers under it); a part may also give 'crop' [x0,y0,x1,y1] to keep

@@ -155,6 +155,17 @@ cuts 256px WebP tiles in `{z}/{y}/{x}` layout (`dzsave --layout google`) into
   - `wmo_alpha: 0`: draw the terrain only; the models still decide the area.
   - `bounds` / `region`: world rectangles `[x0, z0, x1, z1]`. `bounds` limits which
     placements count; `region` also fixes the terrain area.
+  - `inset`: other views of the same map shrunk into a box beneath the composed map:
+    `[{"opts": {...}, "crop": [x0, y0, x1, y1], "box": [x0, y0, x1, y1]}]`. `opts` is
+    composed uncropped, so `crop` is in that view's full frame; the result is scaled to
+    fit `box`, aspect kept. `box` is relative to the top-left of the map's content.
+  - `add`: WMOs the map doesn't place, drawn in anyway:
+    `[{"wmo": "<path>", "yaw": deg, "at": [x, y]}]`, turned as a placement at that yaw
+    would be, top-left at `at` (relative to the map's content; may be negative, and the
+    image grows to fit). The Deadmines uses both: the cove has no minimap texture (its
+    outdoor groups have none, and the terrain is a hole there), so the terrain around it
+    is an inset between the mine and the far tunnel, and the tunnels outside the instance
+    (`az_deadmines_a`, which only the continent places, at the mine's yaw) sit above it.
 - `variants`: one map composed several ways, each with its own tiles and page.
   Lower/Upper Blackrock Spire are both map 229, and Undercity and Ironforge come out of
   the Eastern Kingdoms (map 0). A dungeon entry picks one with `"variant"`; a variant
