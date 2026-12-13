@@ -5,7 +5,7 @@
 	--text: #e6e1d6;
 	--muted: #8d8a83;
 	--gold: #d9b45a;
-	--header: 76px;
+	--header: 56px;
 	--sidebar: 280px;
 }
 
@@ -39,12 +39,12 @@ h1 {
 	display: flex;
 	align-items: center;
 	gap: 10px;
-	font: 600 26px/1 Georgia, "Times New Roman", serif;
+	font: 600 20px/1 Georgia, "Times New Roman", serif;
 	white-space: nowrap;
 }
 h1 a { display: block; line-height: 0; }
 h1 img {
-	height: 66px;                  /* the 600px logo, sharp on high-DPI screens */
+	height: 46px;                  /* the 600px logo, sharp on high-DPI screens */
 	width: auto;
 	filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
 }
@@ -55,8 +55,8 @@ h1 img {
 	text-shadow: 0 1px 0 #000, 0 0 12px rgba(217, 180, 90, 0.25);
 }
 @media (max-width: 700px) {
-	h1 img { height: 52px; }
-	h1 { font-size: 20px; }
+	h1 img { height: 36px; }
+	h1 { font-size: 16px; }
 }
 
 #current {
