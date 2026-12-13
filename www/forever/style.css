@@ -108,7 +108,12 @@ h1 img.edition {
 }
 
 #list h2 {
-	margin: 14px 8px 4px;
+	position: sticky;              /* stays at the top while its section scrolls under it */
+	top: 0;
+	z-index: 1;
+	margin: 0 -6px;                /* span the list's full width, so links scroll out of sight */
+	padding: 14px 14px 4px;
+	background: var(--panel);
 	font-size: 11px;
 	font-weight: 600;
 	text-transform: uppercase;
