@@ -145,13 +145,19 @@ h1 img {
 }
 #list a.active small { color: var(--gold); opacity: 0.7; }
 
-.credit {
+.credit {                         /* floats over the map, bottom right */
+	position: fixed;
+	right: 0;
+	bottom: 0;
+	z-index: 500;
 	margin: 0;
-	padding: 10px 14px 14px;
-	border-top: 1px solid var(--line);
+	padding: 3px 8px;
+	border-top-left-radius: 4px;
+	background: rgba(10, 11, 14, 0.7);
 	font-size: 11px;
 	color: var(--muted);
 }
+.credit a { color: var(--gold); }
 
 #map {
 	position: fixed;
