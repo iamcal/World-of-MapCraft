@@ -28,8 +28,21 @@ W_BOX = (110, 140, 430, 400)       # work area around the big W of WARCRAFT
 W_SHAPE = [(152, 172), (368, 172), (368, 212), (330, 381), (196, 381), (196, 374), (152, 374)]
 A_ZONE = [(330, 205), (430, 205), (430, 392), (330, 392)]   # where the A is, beside the W
 R_BOX = (425, 195, 565, 392)       # work area around the R
-# the R's leg, below its bowl: up to the C's left edge, then following its curve down
-R_LEG = [(482, 316), (549, 316), (549, 356), (557, 372), (557, 392), (482, 392)]
+# the R's leg: everything under the bowl's lower arm, from the stem's right edge out to
+# the C (following its curve down)
+R_LEG = [(479, 304), (521, 305), (553, 275), (553, 356), (557, 372), (557, 392),
+         (486, 392), (486, 318), (479, 314)]
+# a new underside for the bowl's lower arm, where the leg used to hang from it
+P_UNDER = [(478, 297), (519, 299), (550, 270), (553, 276), (521, 306), (478, 305)]
+P_UNDER_SAMPLE = (518, 277, 534, 288)   # the arm's own front face, for its colour
+# faces the flip turned upside down on the M: they get the colour of the matching face
+# on the other letters. Feet: the triangle pointing up at the bottom (dark orange, like
+# the A's foot beside it). Tops: each serif's top face (bright, like the W's was).
+M_FEET = [[(159, 373), (191, 355), (216, 374)], [(304, 373), (330, 355), (336, 374)]]
+FOOT_SAMPLE = (346, 364, 356, 369)      # the A's left foot's triangle
+M_TOPS = [[(199, 180), (253, 180), (233, 199), (221, 199)],
+          [(270, 180), (327, 180), (306, 199), (295, 199)]]
+TOP_SAMPLE = (175, 186, 200, 193)       # the W's left top serif face, in the original
 TM_BOX = (1026, 200, 1054, 228)    # the (R) mark
 FIELD_SAMPLE = (1034, 228, 1096, 344)   # clean field right of the T, for texture
 SHADOW = (3, 9, 24)                # the colour letters' shadows fall to on the field
@@ -160,6 +173,32 @@ def drop_small_bits(mask, min_area=150):
     return out
 
 
+def recolour_faces(out, polys, sample_box, sample_from):
+    """Give the letter pixels inside polys the mean colour of sample_box (in
+    sample_from), keeping their own grain (detail above a 3px blur)."""
+    crop = sample_from.crop(sample_box)
+    px = [p for p, k in zip(crop.convert('RGB').getdata(), letter_mask(crop).getdata()) if k > 128]
+    target = tuple(sum(p[i] for p in px) / len(px) for i in range(3))
+    rgb = out.convert('RGB')
+    smooth = rgb.filter(ImageFilter.GaussianBlur(3))
+    m = Image.new('L', out.size, 0)
+    d = ImageDraw.Draw(m)
+    for pts in polys:
+        d.polygon(pts, fill=255)
+    m = ImageChops.multiply(m, letter_mask(out)).filter(ImageFilter.GaussianBlur(0.8))
+    x0, y0, x1, y1 = m.getbbox()
+    rp, sp = rgb.load(), smooth.load()
+    new = rgb.copy()
+    np_ = new.load()
+    for y in range(y0, y1):
+        for x in range(x0, x1):
+            p, q = rp[x, y], sp[x, y]
+            np_[x, y] = tuple(max(0, min(255, int(target[i] + p[i] - q[i]))) for i in range(3))
+    res = Image.composite(new, rgb, m).convert('RGBA')
+    res.putalpha(out.getchannel('A'))
+    out.paste(res, (0, 0))
+
+
 def relight_flipped(orig, omask, flipped, fmask):
     """Scale each row of the flipped letter to the original letter's colour at that
     height, so the M is still bright on top and dark at the bottom."""
@@ -242,15 +281,27 @@ def r_to_p(src, out):
     leg_zone = poly_mask(size, R_LEG, box)
     leg = ImageChops.multiply(letters, leg_zone)
     keep = ImageChops.subtract(letters, leg_zone)       # stem, bowl, and the C beside it
+    under = poly_mask(size, P_UNDER, box)
+    keep = ImageChops.lighter(keep, under)
     keep_g = grow(keep, 3)
     leg = ImageChops.lighter(leg, ImageChops.multiply(thin_letter_mask(area), leg_zone))
     hole = ImageChops.lighter(grow(leg, 3), ImageChops.multiply(shadow_mask(area), grow(leg, 20)))
+    # and all of the leg's zone, its outlines and 3D sides included
+    hole = ImageChops.lighter(hole, ImageChops.subtract(leg_zone, keep_g))
     hole = ImageChops.subtract(hole, keep_g)
     field = rebuild_field(src, area, hole, keep_g, seed=2, in_shadow=True)
     field = cast_shadow(field, keep, hole)               # the P's own shadow into the gap
     soft = ImageChops.subtract(hole.filter(ImageFilter.GaussianBlur(4)), keep_g)
     new = Image.composite(field, area.convert('RGB'), ImageChops.lighter(soft, ImageChops.multiply(hole, grow(leg, 3))))
-    new = Image.composite(area.convert('RGB'), new, keep)
+    new = Image.composite(area.convert('RGB'), new, ImageChops.subtract(keep, under))
+    # the arm's underside: its front face's colour, a shade darker, with the field's
+    # grain at a lower strength
+    crop = src.crop(P_UNDER_SAMPLE)
+    px = [p for p, k in zip(crop.convert('RGB').getdata(), letter_mask(crop).getdata()) if k > 128]
+    col = tuple(int(0.8 * sum(p[i] for p in px) / len(px)) for i in range(3))
+    grain_ = field_detail(src, size, seed=5).point(lambda v: 128 + (v - 128) // 2)
+    tex = ImageChops.add(Image.new('RGB', size, col), grain_, scale=1, offset=-128)
+    new = Image.composite(tex, new, under.filter(ImageFilter.GaussianBlur(0.6)))
     res = new.convert('RGBA')
     res.putalpha(area.getchannel('A'))
     out.paste(res, box[:2])
@@ -272,6 +323,8 @@ def build(src_path):
     src = Image.open(src_path).convert('RGBA')
     out = src.copy()
     w_to_m(src, out)
+    recolour_faces(out, M_FEET, FOOT_SAMPLE, src)
+    recolour_faces(out, M_TOPS, TOP_SAMPLE, src)
     r_to_p(src, out)
     drop_tm(src, out)
     return out

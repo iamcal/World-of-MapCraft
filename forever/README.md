@@ -204,9 +204,11 @@ for `/forever/`; to serve it from somewhere else, change `<base href>` in its
 `index.html` and `RewriteBase` in its `.htaccess`.
 
 The header logo, `www/forever/img/logo.webp`, is the World of Warcraft logo edited to
-read MAPCRAFT, made by `logo.py`. The W is turned upside down into the M and re-lit row
-by row so it's still bright on top, the R loses its leg to become a P, and the (R) mark
-goes. Each change removes the letter and its shadow, rebuilds the blue field behind it
+read MAPCRAFT, made by `logo.py`. The W is turned upside down into the M, re-lit row
+by row so it's still bright on top, set on the other letters' baseline, and its serif
+faces recoloured to match the other letters' (dark orange triangles on the feet, bright
+top faces). The R loses its leg to become a P, its bowl closed with a new underside, and
+the (R) mark goes. Each change removes the letter and its shadow, rebuilds the blue field behind it
 (colour spread in from around the hole, plus mottling from a clean stretch of field)
 and casts a fresh shadow from the new shape. The source is the 1200px transparent
 `WoWlogo.png` from the Warcraft wiki, saved as `deps/WoWlogo.png` (not in the repo):
