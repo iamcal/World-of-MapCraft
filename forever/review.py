@@ -28,7 +28,9 @@ import tile      # noqa: E402
 Image.MAX_IMAGE_PIXELS = None
 HERE = os.path.dirname(os.path.abspath(__file__))
 WORK = os.path.join(HERE, 'work')
-SITE = os.path.join((os.environ.get('FOREVER_SITE') or os.path.join(os.path.dirname(os.path.abspath(__file__)), 'work', 'site')), 'forever')
+# The web docroot: $FOREVER_SITE, or work/site when that's unset.
+SITE_ROOT = os.environ.get('FOREVER_SITE') or os.path.join(os.path.dirname(os.path.abspath(__file__)), 'work', 'site')
+SITE = os.path.join(SITE_ROOT, 'forever')
 SIZE = 640
 
 
@@ -117,7 +119,7 @@ def after(page):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('slugs', nargs='*')
-    ap.add_argument('--out', default=os.path.join((os.environ.get('FOREVER_SITE') or os.path.join(os.path.dirname(os.path.abspath(__file__)), 'work', 'site')), 'review'))
+    ap.add_argument('--out', default=os.path.join(SITE_ROOT, 'review'))
     a = ap.parse_args()
 
     config = json.load(open(os.path.join(HERE, 'config.json')))

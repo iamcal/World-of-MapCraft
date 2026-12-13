@@ -34,7 +34,9 @@ Image.MAX_IMAGE_PIXELS = None   # we only open images we made, and continents ar
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 WORK = os.path.join(HERE, 'work')
-DEFAULT_OUT = os.path.join((os.environ.get('FOREVER_SITE') or os.path.join(os.path.dirname(os.path.abspath(__file__)), 'work', 'site')), 'forever')
+# The web docroot: $FOREVER_SITE, or work/site when that's unset.
+SITE_ROOT = os.environ.get('FOREVER_SITE') or os.path.join(os.path.dirname(os.path.abspath(__file__)), 'work', 'site')
+DEFAULT_OUT = os.path.join(SITE_ROOT, 'forever')
 TERRAIN_PX = 512
 
 INSTANCE_TYPES = {0: 'world', 1: 'dungeon', 2: 'raid', 3: 'battleground', 4: 'arena', 5: 'scenario'}

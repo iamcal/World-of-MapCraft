@@ -17,7 +17,9 @@ import os
 from PIL import Image, ImageDraw
 
 Image.MAX_IMAGE_PIXELS = None
-OUT = os.path.join((os.environ.get('FOREVER_SITE') or os.path.join(os.path.dirname(os.path.abspath(__file__)), 'work', 'site')), 'forever')
+# The web docroot: $FOREVER_SITE, or work/site when that's unset.
+SITE_ROOT = os.environ.get('FOREVER_SITE') or os.path.join(os.path.dirname(os.path.abspath(__file__)), 'work', 'site')
+OUT = os.path.join(SITE_ROOT, 'forever')
 CHECKER = ((60, 20, 60), (40, 10, 40))   # transparent areas show as dark purple check
 
 

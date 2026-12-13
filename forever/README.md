@@ -78,6 +78,10 @@ To read a local install instead, pass `--local /path/to/install` (the folder hol
     python3 tile.py             # tile pyramids + maps.json -> $FOREVER_SITE/forever/
     ./deploy.sh                 # copy the site (../www/) to the docroot, beside the tiles
 
+The docroot is `$FOREVER_SITE` (the web server's document root, with the Forever
+viewer at `forever/` and the review pages at `review/`); unset, everything goes to
+`work/site/`. `deploy.sh` also takes the docroot as its argument.
+
 `extract.py` and `tile.py` take map names (`Directory` or ID) to work on just those,
 e.g. `python3 tile.py 36 azeroth`. `tile.py --index-only` rewrites `maps.json` from
 `config.json` without rebuilding tiles. `tile.py -o DIR` writes somewhere other than the
