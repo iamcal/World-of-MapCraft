@@ -216,6 +216,12 @@ and casts a fresh shadow from the new shape. The source is the 1200px transparen
     python3 logo.py deps/WoWlogo.png work/logo.png --width 600
     vips copy work/logo.png '../www/forever/img/logo.webp[Q=90,alpha_q=100,smart_subsample]'
 
+Beside it, `www/forever/img/forever.webp` is the word FOREVER, with the flourish under
+its R, cut out of the World of Warcraft Forever logo onto transparency. It was a one-off
+cut from a 496px thumbnail of that logo (light letter faces kept, the ring and disc
+behind them removed, the shape grown out to the letters' outlines), so there's no
+script for it; the full-size cut is `work/forever-text.png`.
+
 Two Leaflet fixes live in `app.js` and `style.css` (and the same in retail's `map.js`
 and `style.css`):
 

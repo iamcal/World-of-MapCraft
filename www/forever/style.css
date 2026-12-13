@@ -48,15 +48,13 @@ h1 img {
 	width: auto;
 	filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
 }
-.edition {
-	color: var(--gold);
-	font-style: italic;
-	letter-spacing: 0.02em;
-	text-shadow: 0 1px 0 #000, 0 0 12px rgba(217, 180, 90, 0.25);
+h1 img.edition {
+	height: 34px;                  /* "FOREVER" with its flourish, from the WoW Forever logo */
+	margin-top: 4px;               /* the flourish hangs below: optically centre the letters */
 }
 @media (max-width: 700px) {
 	h1 img { height: 36px; }
-	h1 { font-size: 16px; }
+	h1 img.edition { height: 26px; }
 }
 
 #current {
