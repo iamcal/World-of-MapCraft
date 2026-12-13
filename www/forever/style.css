@@ -120,6 +120,7 @@ h1 img.edition {
 	display: flex;
 	justify-content: space-between;
 	gap: 8px;
+	margin-left: 12px;             /* indented under the section headings */
 	padding: 5px 8px;
 	border-radius: 5px;
 	color: var(--text);
