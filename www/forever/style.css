@@ -104,7 +104,7 @@ h1 img.edition {
 #list {
 	flex: 1;
 	overflow-y: auto;
-	padding: 0 6px 12px;
+	padding: 0 6px 48px;           /* room after the last map */
 }
 
 #list h2 {
