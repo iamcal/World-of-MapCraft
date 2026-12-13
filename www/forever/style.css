@@ -49,12 +49,11 @@ h1 img {
 	filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
 }
 h1 img.edition {
-	height: 34px;                  /* "FOREVER" with its flourish, from the WoW Forever logo */
-	margin-top: 4px;               /* the flourish hangs below: optically centre the letters */
+	height: 26px;                  /* "FOREVER" with its flourish, from the WoW Forever logo */
 }
 @media (max-width: 700px) {
 	h1 img { height: 36px; }
-	h1 img.edition { height: 26px; }
+	h1 img.edition { height: 20px; }
 }
 
 #current {
